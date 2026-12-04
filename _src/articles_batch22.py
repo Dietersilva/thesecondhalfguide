@@ -179,10 +179,11 @@ ARTICLES22['globe-part-b-drugs'] = {
            'or clinic. It applies to Original Medicare patients in randomly chosen areas, not everyone, '
            'and a drug industry lawsuit is already pending.',
     'meta': '6 minute read &middot; Checked against the Federal Register notice and independent '
-            'reporting on the final rule',
-    'checked': CHECKED22,
-    'recheck': {'due': '2026-11-30', 'why': 'The rule\'s reported effective date, and the PhRMA lawsuit '
-                'asks a court to postpone it -- confirm the date held and the lawsuit\'s status.'},
+            'reporting on the final rule and the lawsuit',
+    'checked': '4 December 2026',
+    'recheck': {'due': '2026-12-28', 'why': 'No court ruling on the PhRMA suit was found on 4 December. '
+                'Confirm the lawsuit\'s status before the 1 January 2027 data-collection start, and again '
+                'before the 1 April 2027 coinsurance change.'},
     'body': """      <p>On September 30, CMS finalized a model it calls GLOBE, short for Global Benchmark for
       Efficient Drug Pricing. It was published in the Federal Register on October 2. It concerns Medicare
       Part B, which pays for drugs a clinician gives you in an office or clinic &mdash; infusions and some
@@ -210,7 +211,8 @@ ARTICLES22['globe-part-b-drugs'] = {
                                    'prices voluntarily).'),
         ('Lower coinsurance starts', '<strong>April 1, 2027</strong>, running to March 31, 2032.'),
         ('Litigation', 'PhRMA, the drug industry trade group, sued on <strong>October 7</strong> in federal '
-                       'court in Washington to block it.'),
+                       'court in Washington to block it. The reporting reviewed on 4 December shows '
+                       'no ruling.'),
     ]) + """
       <h2>What a patient would notice</h2>
 
@@ -261,14 +263,16 @@ ARTICLES22['globe-part-b-drugs'] = {
       voluntarily. The part patients feel starts on April 1, 2027, with the lower coinsurance, and the
       performance years run through March 31, 2032. The rule&rsquo;s own effective date, reported as
       November 30, 2026, is when it becomes part of the regulations, and is a different date from the
-      day a patient sees any change.</p>
+      day a patient sees any change. That date has now passed, and the reporting reviewed shows no court
+      order postponing it.</p>
 
       <h2>The lawsuit</h2>
 
       <p>The model rests on CMS&rsquo;s authority to test payment approaches. PhRMA argues in its
       complaint that the statute does not let the agency tie Medicare drug rebates to prices in other
-      countries, and asks the court to declare the rule unlawful and postpone its effective date. The
-      effective date reported for the final rule is November 30, 2026. A court can narrow, delay or
+      countries, and asks the court to declare the rule unlawful and postpone its effective date. As
+      of early December the reporting reviewed shows no ruling on the case, and none reported a hearing
+      date. A court can narrow, delay or
       block a rule, so the April 2027 start is the plan, not a guarantee. The outcome of the case will
       decide whether that happens on schedule.</p>
 

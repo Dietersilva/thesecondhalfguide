@@ -478,9 +478,11 @@ ARTICLES23['glp1-bridge'] = {
            'approval path that starts at the pharmacy.',
     'meta': '6 minute read &middot; Checked against Medicare.gov and CMS materials as reported by '
             'independent sources',
-    'checked': CHECKED23,
-    'recheck': {'due': '2026-12-01', 'why': 'CMS says the eligible drug list can change -- confirm the '
-                'current drugs and criteria on CMS.gov and Medicare.gov.'},
+    'checked': '4 December 2026',
+    'recheck': {'due': '2027-01-04', 'why': 'CMS says the eligible drug list can change -- confirm the '
+                'current drugs and criteria on CMS.gov and Medicare.gov. On 4 December the drug list '
+                'and criteria matched the article in several independent sources; recheck after the '
+                'new year, when Part D plans reset.'},
     'body': """      <p>Original Medicare&rsquo;s drug benefit has not generally paid for drugs used only for weight
       loss. The <strong>Medicare GLP-1 Bridge</strong> is a short-term CMS demonstration that changes
       that for a defined group, from <strong>July 1, 2026 through December 31, 2027</strong>. Eligible
