@@ -21,7 +21,7 @@ CLUSTERS = [
     ['medicare-gaps', 'long-term-care', 'observation-status', 'wellness-visit', 'medigap-window'],
     ['irmaa', 'irmaa-2027', 'part-b-premium-2027', 'medicare-savings', 'medicare-2027-costs', 'cola', 'aca-subsidy-cliff'],
     ['aca-subsidy-cliff', 'aca-unauthorized-enrollment', 'cobra-medicare-trap', 'medicare-enrollment',
-     'medicaid-work-requirements'],
+     'medicaid-work-requirements', 'snap-work-requirements-55-64'],
     # Social Security: claiming and benefits
     ['social-security-62', 'delayed-retirement-credit', 'spousal-benefits', 'widows-penalty',
      'claiming-age-clarity-act', 'cola', 'wep-gpo-repeal', 'social-security-trust-fund', 'earnings-test',
