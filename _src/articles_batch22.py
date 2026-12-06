@@ -22,7 +22,7 @@ CHECKED22 = '9 October 2026'
 
 # ------------------------------------------------------ Claiming Age Clarity Act
 ARTICLES22['claiming-age-clarity-act'] = {
-    'title': 'Social Security&rsquo;s Claiming Ages Have New Names &mdash; The Second Half Guide',
+    'title': 'Social Security&rsquo;s Claiming Ages Are Being Renamed &mdash; The Second Half Guide',
     'eyebrow': 'Facts &amp; thresholds',
     'h1': 'Social Security&rsquo;s claiming ages are being renamed',
     'dek': 'A law now requires Social Security to rename &ldquo;early,&rdquo; &ldquo;full&rdquo; '
@@ -37,19 +37,19 @@ ARTICLES22['claiming-age-clarity-act'] = {
       dated <strong>November 20, 2026</strong>. Until two weeks ago this page could not confirm that,
       because the sources it could read stopped at the Senate vote.</p>
 
-      <p>What it does is small, and it is easy to overstate. Social Security would change the words it uses
-      for the three ages everyone argues about. It would not move the age at which anyone can file, would
-      not change what a benefit is worth, and would not touch a formula.</p>
+      <p>What it does is small, and it is easy to overstate. Social Security must change the words it uses
+      for the three ages everyone argues about. The law does not move the age at which anyone can file,
+      does not change what a benefit is worth, and does not touch a formula.</p>
 
-""" + facts('The bill, at a glance', [
+""" + facts('The law, at a glance', [
         ('Bill', 'H.R. 5284, the Claiming Age Clarity Act.'),
         ('Status', 'Passed the House on December 1, 2025 and the Senate on September 29, 2026 without '
                    'changes. Became Public Law 119-144 on November 20, 2026.'),
-        ('Age 62', 'Now &ldquo;early eligibility age.&rdquo; Would become the <strong>minimum monthly '
+        ('Age 62', 'Now &ldquo;early eligibility age.&rdquo; Becomes the <strong>minimum monthly '
                    'benefit age</strong>.'),
-        ('Full retirement age', 'Now 66 to 67 depending on birth year. Would become the '
+        ('Full retirement age', 'Now 66 to 67 depending on birth year. Becomes the '
                                 '<strong>standard monthly benefit age</strong>.'),
-        ('Age 70', 'The age after which waiting adds nothing. Would become the <strong>maximum monthly '
+        ('Age 70', 'The age after which waiting adds nothing. Becomes the <strong>maximum monthly '
                    'benefit age</strong>.'),
         ('What does not change', 'When you can file, the size of any reduction or increase, and every '
                                  'dollar amount.'),
@@ -65,7 +65,7 @@ ARTICLES22['claiming-age-clarity-act'] = {
       monthly check: the smallest, the standard and the largest. The wording is meant to make the
       trade-off visible without telling anyone which choice to make.</p>
 
-      <p>The reporting around the bill describes it the same way. It is a terminology change, with
+      <p>The reporting around the law describes it the same way. It is a terminology change, with
       supporters on both sides of the aisle, and its effect depends on whether plainer names change what
       people understand when they read a benefit statement.</p>
 
@@ -88,8 +88,8 @@ ARTICLES22['claiming-age-clarity-act'] = {
         ('1959', '66 and 10 months'),
         ('1960 or later', '<strong>67</strong>'),
     ]) + """
-      <p>Those are the ages the bill would call the &ldquo;standard monthly benefit age.&rdquo; The
-      table is the current law and the bill leaves it alone.</p>
+      <p>Those are the ages the law renames the &ldquo;standard monthly benefit age.&rdquo; The
+      table is unchanged: the law leaves it alone.</p>
 
       <h2>What stays exactly the same</h2>
 
@@ -97,10 +97,10 @@ ARTICLES22['claiming-age-clarity-act'] = {
       retirement age at 67. Filing at 62 still reduces the monthly benefit; for someone whose full
       retirement age is 67, the check at 62 is about 70 percent of the full amount. Waiting past full
       retirement age still adds 8 percent a year of delayed credit up to age 70. Those figures are set by
-      law and by the Social Security Act&rsquo;s formulas, and this bill does not amend them.</p>
+      law and by the Social Security Act&rsquo;s formulas, and this law does not amend them.</p>
 
       <p>The same goes for the earnings test, spousal and survivor benefits, and the cost-of-living
-      adjustment. The bill is a vocabulary change applied to existing rules.</p>
+      adjustment. The law is a vocabulary change applied to existing rules.</p>
 
       <p>The arithmetic behind the three ages is worth restating because the new names describe it.
       Filing before full retirement age reduces the benefit by 5/9 of 1 percent for each of the first 36
@@ -111,12 +111,12 @@ ARTICLES22['claiming-age-clarity-act'] = {
       shorthand for the bottom, the middle and the top of that range.</p>
 
       <blockquote class="pull">
-        <p>A bill that renames the ages is not a bill that moves them. Every filing age and every
+        <p>A law that renames the ages is not a law that moves them. Every filing age and every
         percentage on your statement stays where it is.</p>
       </blockquote>
 
 """ + AD_INLINE + """
-      <h2>What would actually look different</h2>
+      <h2>What will actually look different</h2>
 
       <p>The law directs Social Security to replace the old terms with the new ones, and reporting says
       that covers how the agency describes the ages: on its website, in its publications and on the materials sent to
@@ -138,7 +138,7 @@ ARTICLES22['claiming-age-clarity-act'] = {
         'Your own numbers are unchanged either way. Your full retirement age depends on your birth year '
         'and is on your <strong>my Social Security</strong> statement.',
         'If you read a headline saying the retirement age has been changed, check whether it means the '
-        'name or the age. In this bill it is only the name.',
+        'name or the age. In this law it is only the name.',
         'For the arithmetic of filing at 62 versus waiting, see '
         '<a href="/social-security-62">the piece on filing at 62</a> and '
         '<a href="/delayed-retirement-credit">what delaying actually adds</a>.',
@@ -167,7 +167,7 @@ ARTICLES22['claiming-age-clarity-act'] = {
     ],
     'next': {'slug': 'social-security-62',
              'title': 'Filing at 62, by the arithmetic',
-             'blurb': 'The age the bill would rename, and what the reduction actually is.'},
+             'blurb': 'The age the law renames, and what the reduction actually is.'},
 }
 
 # -------------------------------------------------------------------- GLOBE
