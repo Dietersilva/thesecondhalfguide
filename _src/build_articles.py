@@ -1250,7 +1250,8 @@ def _load_batches():
                       ('articles_batch28', 'ARTICLES28'),
                       ('articles_batch29', 'ARTICLES29'),
                       ('articles_batch30', 'ARTICLES30'),
-                      ('articles_batch31', 'ARTICLES31')):
+                      ('articles_batch31', 'ARTICLES31'),
+                      ('articles_batch32', 'ARTICLES32')):
         ARTICLES.update(getattr(importlib.import_module(mod), name))
 
 
