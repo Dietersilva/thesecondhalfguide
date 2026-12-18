@@ -17,7 +17,8 @@ CLUSTERS = [
      'medicare-2027-costs', 'advantage-vs-original', 'open-enrollment', 'wiser-prior-authorization'],
     # What Medicare costs
     ['part-b-premium-2027', 'irmaa-2027', 'medicare-2027-costs', 'drug-cap', 'drug-negotiation-2027', 'irmaa', 'medicare-savings',
-     'medicare-gaps', 'globe-part-b-drugs', 'prescription-payment-plan', 'medicare-telehealth-2027', 'wiser-prior-authorization'],
+     'medicare-gaps', 'globe-part-b-drugs', 'prescription-payment-plan', 'medicare-telehealth-2027', 'wiser-prior-authorization',
+     'medicare-immigration-status-2027'],
     ['medicare-gaps', 'long-term-care', 'observation-status', 'wellness-visit', 'medigap-window'],
     ['irmaa', 'irmaa-2027', 'part-b-premium-2027', 'medicare-savings', 'medicare-2027-costs', 'cola', 'aca-subsidy-cliff'],
     ['aca-subsidy-cliff', 'aca-unauthorized-enrollment', 'cobra-medicare-trap', 'medicare-enrollment',

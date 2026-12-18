@@ -95,6 +95,7 @@ DESCRIPTIONS = {
     '/star-ratings-2027': "CMS published the 2027 Medicare Star Ratings on October 8. What the 71% figure measures, what a contract rating covers, and what it can't say about your plan.",
     '/dme-prior-authorization': "From October 15, CMS requires some new equipment suppliers to get approval before delivering and billing certain items. Who it covers and what patients see.",
     '/glp1-bridge': "Through 2027, some Part D members can get certain weight-loss GLP-1 drugs for $50 a month. The drug list, criteria, exclusions and how approval works.",
+    '/medicare-immigration-status-2027': "A 2025 law limits Medicare to four citizenship and immigration groups. SSA sent about 300,000 notices; coverage may end 1 February 2027. The rule and dates.",
     '/snap-work-requirements-55-64': "SNAP's work rule now reaches age 64. The three-month limit, the 80 hours, who is exempt, and the exemptions that were removed.",
     '/payment-dates-january-2027': "Social Security and SSI payment dates for December 2026 and January 2027, and why the January payment for some people arrives on 31 December.",
     '/claiming-age-clarity-act': "A new law renames Social Security's early, full and delayed claiming ages. The new names, the deadline, and why no age or dollar amount changes.",
@@ -350,6 +351,7 @@ TITLE_OVERRIDES = {
     '/part-b-premium-2027': 'Medicare Part B 2027: $209.40 Premium, $292 Deductible',
     '/payment-dates-january-2027': 'Social Security Payment Dates: Dec 2026 and Jan 2027',
     '/snap-work-requirements-55-64': 'SNAP Work Rules Now Reach Age 64: The 3-Month Limit',
+    '/medicare-immigration-status-2027': 'Medicare Eligibility and Immigration Status: Feb 1, 2027',
     '/irmaa-2027': '2027 IRMAA Brackets: Surcharge Starts at $112,000 / $224,000',
     '/driving': 'The Driving Conversation: Signs, Checks and Next Steps',
     '/cobra-medicare-trap': 'The COBRA-to-Medicare Trap and the Part B Late Penalty',
@@ -383,7 +385,7 @@ TITLE_OVERRIDES = {
 # time-ordered view of the same pages, not a separate place things live in for a
 # week. Add new slugs to the top as they publish.
 LATEST = [
-    '/snap-work-requirements-55-64', '/payment-dates-january-2027', '/christmas-bird-count', '/flying-with-a-grandchild-tsa',
+    '/medicare-immigration-status-2027', '/snap-work-requirements-55-64', '/payment-dates-january-2027', '/christmas-bird-count', '/flying-with-a-grandchild-tsa',
     '/part-b-premium-2027', '/irmaa-2027', '/tax-numbers-2027', '/retirement-limits-2027',
     '/medicaid-work-requirements', '/wiser-prior-authorization',
     '/tsa-confirmid-fee', '/eclipse-2027', '/uk-eta', '/silversneakers-2027',

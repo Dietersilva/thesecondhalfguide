@@ -166,10 +166,12 @@ ARTICLES19['aca-unauthorized-enrollment'] = {
     'meta': '5 minute read &middot; Verified against independent reporting on CMS&rsquo;s September 22 '
             'announcement',
     'checked': '1 November 2026',
-    'recheck': {'due': '2026-12-15', 'why': 'Confirm the HealthCare.gov open-enrollment close held at 15 January '
-                '(the 15 December rule was reportedly set aside in June; an appeal is pending), the broker '
-                'authorization rules in practice, and whether CMS has published guidance for consumers whose '
-                'coverage was canceled.'},
+    'recheck': {'due': '2027-01-14', 'why': 'On 18 December CMS had extended the 1 January-coverage deadline '
+                'to 22 December (Healthcare Dive, Fierce, Becker\'s, CMS bulletin) and sources differed on whether '
+                'open enrollment ends 15 or 31 January: confirm the end date on HealthCare.gov. Also the '
+                'appeal of the June ruling, the broker authorization rules in practice, and any CMS guidance '
+                'for consumers whose coverage was canceled. Checked date not moved: only the dates were '
+                're-verified.'},
     'body': """      <p>On September 22, 2026, CMS announced that it had canceled roughly 315,000 ACA Marketplace
       enrollments, covering more than 760,000 people, as part of an anti-fraud action targeting
       unauthorized broker-assisted sign-ups. The cancellations themselves took effect on August 31;
@@ -257,9 +259,12 @@ ARTICLES19['aca-unauthorized-enrollment'] = {
       <h2>Open enrollment, and what changed for brokers</h2>
 
       <p>Open enrollment for 2027 coverage began on 1 November. CMS&rsquo;s plan-year 2027 fact sheet
-      gives HealthCare.gov&rsquo;s window as 1 November 2026 to 15 January 2027. Secondary guides add that
-      enrolling by 15 December generally starts coverage on 1 January, and that later enrollment starts
-      on 1 February. Reporting also says a rule that would have ended HealthCare.gov enrollment on
+      gives HealthCare.gov&rsquo;s window as 1 November 2026 to 15 January 2027. CMS originally set
+      15 December as the deadline for coverage starting 1 January. Around that date CMS extended it to
+      <strong>22 December</strong>, with the extra time provided through special enrollment periods, and
+      reporting says that enrolling after that and through 31 January starts coverage on 1 February. Whether
+      the end of open enrollment itself stays at 15 January or moves to 31 January differs between sources,
+      so HealthCare.gov&rsquo;s own dates page is the one to read. Reporting also says a rule that would have ended HealthCare.gov enrollment on
       15 December was set aside by a federal court in June, and that CMS has said the full January window
       applies this season while an appeal is pending. State-run Marketplaces set their own dates.</p>
 
@@ -294,8 +299,8 @@ ARTICLES19['aca-unauthorized-enrollment'] = {
         'before your state&rsquo;s <strong>open enrollment</strong> window closes rather than after &mdash; '
         'a gap here can mean a real gap in coverage, not just paperwork. In HealthCare.gov states, open '
         'enrollment for 2027 coverage runs from <strong>November 1, 2026</strong> to <strong>January 15, '
-        '2027</strong>, with <strong>December 15</strong> the deadline for coverage that starts January 1. '
-        'State-run Marketplaces set their own dates.',
+        '2027</strong>, with the deadline for coverage that starts January 1 extended from December 15 to '
+        '<strong>December 22</strong>. State-run Marketplaces set their own dates.',
     ]) + """
       <p>Nothing about this action requires you to have done anything wrong to be affected by it. The
       single most useful thing to take from it is the five minutes it takes to log in and look &mdash; not
