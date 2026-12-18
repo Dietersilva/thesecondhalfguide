@@ -27,9 +27,10 @@ ARTICLES21['search-ad-scam'] = {
     'meta': '5 minute read &middot; Checked against the FTC&rsquo;s September 2026 consumer alert and '
             'independent reporting that cites it',
     'checked': '16 November 2026',
-    'recheck': {'due': '2026-12-07', 'why': 'Open enrollment closes 7 December -- check for a newer FTC alert '
-                'or enforcement action on paid-search impersonation, and confirm the October 29 letters '
-                'description still matches the FTC release.'},
+    'recheck': {'due': '2027-10-01', 'why': 'Open enrollment closed 7 December. On 11 December no newer '
+                'FTC alert or enforcement action on paid-search impersonation was found (the FTC\'s June and '
+                'September 2026 alerts stand). The 29 October letters description was NOT re-verified '
+                'against the FTC release; check it, and any new alert, before the next enrollment season.'},
     'body': """      <p>Most open-enrollment scam warnings are about the phone. The Federal Trade Commission&rsquo;s
       alert, published on September 28 ahead of Medicare and Marketplace open enrollment, is about
       something quieter: the search results page. Its point is simple. Scammers can pay to appear at the
