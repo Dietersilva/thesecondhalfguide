@@ -24,8 +24,7 @@ ARTICLES33['medicare-immigration-status-2027'] = {
     'h1': 'Some lawfully present immigrants lose Medicare on 1 February 2027',
     'dek': 'A 2025 law narrowed who is eligible for Medicare. SSA has sent notices to about 300,000 current '
            'enrollees. Who still qualifies, what the notice says, and the dates.',
-    'meta': '6 minute read &middot; Checked against SSA&rsquo;s notice to advocates and independent '
-            'reporting on CMS&rsquo;s final rule',
+    'meta': '6 minute read &middot; Checked against the sources listed below',
     'checked': CHECKED33,
     'recheck': {'due': '2027-01-15', 'why': 'Confirm the 1 February 2027 termination date still holds, that '
                 'formal termination notices went out in late December, and whether SSA or CMS has published '
