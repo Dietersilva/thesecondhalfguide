@@ -348,3 +348,13 @@ description — the privacy policy is with an attorney.
   that could not be confirmed; no `[VERIFY]` text in a draft. Reader-facing text must not mention
   this file or the internal claim tables.
 
+
+## IndexNow (Bing instant indexing)
+
+`build_site.py` writes the key file `<INDEXNOW_KEY>.txt` into the site, and
+`.github/workflows/indexnow.yml` sends the pages changed by each push to `main`
+to IndexNow once the deploy is live. Bing shares IndexNow submissions with the
+other engines that use the protocol, and DuckDuckGo, Yahoo and ChatGPT search
+lean on Bing's index. The key is public by design. If you change it, change
+it in both places. To submit every page once, run the workflow by hand with
+"all" ticked.
