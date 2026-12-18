@@ -31,7 +31,7 @@ ARTICLES23['medicare-90-payment'] = {
     'meta': '5 minute read &middot; Checked against CMS&rsquo;s FAQ, Medicare.gov and independent reporting '
             'that cites them',
     'checked': '13 November 2026',
-    'recheck': {'due': '2026-12-14', 'why': 'Confirm the CMS FAQ still gives the same contacts (1-800-MEDICARE for '
+    'recheck': {'due': '2027-01-15', 'why': 'On 18 December no further payment was found, but the CMS FAQ itself was not re-read (only a 3 October third-party summary): confirm the CMS FAQ still gives the same contacts (1-800-MEDICARE for '
                 'eligibility, Social Security for payment status), that no further payment has been announced, '
                 'and that the 2027 Part B premium wording still holds.'},
     'body': """      <p>CMS announced a one-time <strong>$90</strong> Medicare Improvement Fund rebate for eligible
@@ -323,9 +323,11 @@ ARTICLES23['dme-prior-authorization'] = {
     'meta': '6 minute read &middot; Checked against CMS&rsquo;s program page, a Medicare contractor&rsquo;s '
             'guidance and trade reporting',
     'checked': '16 November 2026',
-    'recheck': {'due': '2026-12-15', 'why': 'Confirm the 28 October 2026 additions to the required prior '
-                'authorization list (sources disagree on the count) against CMS\u2019s list, and whether the '
-                'probationary program changed.'},
+    'recheck': {'due': '2027-01-15', 'why': 'On 18 December: a 30 July Federal Register notice added 20 codes to the '
+                'Master List effective 28 October (a Master List is not a prior-authorization list), and sources '
+                'still disagree on the size of the Required Prior Authorization List (67 vs 82 items) and on '
+                'what was added to it. Confirm against CMS\u2019s list PDF; also whether the probationary '
+                'program changed. Checked date not moved.'},
     'body': """      <p>Beginning <strong>October 15, 2026</strong>, CMS introduced what it calls
       <em>probationary prior authorization</em> for certain durable medical equipment, prosthetics,
       orthotics and supplies, usually shortened to DMEPOS. It applies to suppliers that are newly

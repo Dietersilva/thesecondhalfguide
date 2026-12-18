@@ -31,7 +31,7 @@ ARTICLES27['medicaid-work-requirements'] = {
     'meta': '6 minute read &middot; Checked against CMS&rsquo;s rule, the 29 October court ruling and '
             'independent reporting that cites them',
     'checked': CHECKED27,
-    'recheck': {'due': '2026-12-15', 'why': 'Check the Massachusetts v. Oz ruling for an appeal or stay, any '
+    'recheck': {'due': '2026-12-29', 'why': 'On 18 December: CMS reportedly planned an appeal (Alston, 4 Dec) but no filed appeal or stay was found; hold harmless adoption by state still tracker-only. Check the Massachusetts v. Oz ruling for an appeal or stay, any '
                 'guidance CMS issues in response, which states have announced launch dates and which took the '
                 '13 November hold harmless period (states told CMS by 11 December); recheck again '
                 'before 1 January 2027. The hold harmless item was added 27 November without a full recheck.'},
@@ -51,7 +51,7 @@ ARTICLES27['medicaid-work-requirements'] = {
       look-back for claims data and its limits on relying on a person&rsquo;s own statement.</p>
 
       <p>The ruling does not remove the requirement or change the <strong>1 January 2027</strong> start date.
-      The reporting reviewed does not say whether CMS will appeal, and the situation may change quickly.</p>
+      One legal analysis dated 4 December says CMS plans to appeal, while other reporting did not say; none of the reporting reviewed shows an appeal or a stay actually filed, and the situation may change quickly.</p>
 
       <h2>The hold harmless period CMS announced on 13 November</h2>
 
@@ -211,8 +211,11 @@ ARTICLES27['wiser-prior-authorization'] = {
            'is not part of it.',
     'meta': '6 minute read &middot; Checked against CMS, CRS, KFF and independent reporting on the model',
     'checked': CHECKED27,
-    'recheck': {'due': '2026-12-15', 'why': 'Check CMS&rsquo;s WISeR page for the current services list, any '
-                'exemption (gold card) program, and any expansion or legislative action.'},
+    'recheck': {'due': '2027-01-15', 'why': 'On 18 December nothing new on the services list or legislation was found '
+                '(H.R. 6361, introduced 2 December 2025, would bar the model; no movement reported). Gold-card '
+                'exemptions were reported begun in Washington and Texas (APMA, ACR); the article does not describe '
+                'them. Check CMS&rsquo;s WISeR page directly for the services list, exemption criteria and '
+                'any expansion. Checked date not moved.'},
     'body': """      <p>One common argument for choosing Original Medicare over an Advantage plan is that Original
       Medicare does not make a provider ask permission first. In six states that has been less true since
       January 2026. The pilot is called WISeR, short for Wasteful and Inappropriate Service Reduction. It
