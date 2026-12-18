@@ -22,6 +22,7 @@ from related import related_for
 SITE = 'site'
 SRC_DIR = os.path.dirname(os.path.abspath(__file__))
 ORIGIN = 'https://thesecondhalfguide.com'
+INDEXNOW_KEY = '607acdf79350857602beecd82e623bc4'  # must match .github/workflows/indexnow.yml
 
 # artifact uuid -> site path
 ROUTES = {
@@ -1620,6 +1621,12 @@ def main():
         robots += [f'User-agent: {agent}', 'Allow: /', '']
     robots += [f'Sitemap: {ORIGIN}/sitemap.xml', '']
     open(f'{SITE}/robots.txt', 'w').write('\n'.join(robots))
+
+    # IndexNow key file. Bing (and through it DuckDuckGo, Yahoo and ChatGPT
+    # search) checks this file before accepting the URL list that
+    # .github/workflows/indexnow.yml sends after each push to main. The key is
+    # public by design; it only proves the site owns the submissions.
+    open(f'{SITE}/{INDEXNOW_KEY}.txt', 'w').write(INDEXNOW_KEY)
 
     # llms.txt: an emerging convention pointing a model at the parts of a site
     # worth reading, in the order worth reading them. Cheap, and this site is

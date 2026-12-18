@@ -1,0 +1,79 @@
+# Tell Bing (and the engines that use its index: DuckDuckGo, Yahoo, ChatGPT
+# search) about changed pages right after each deploy, through IndexNow.
+# Runs after a push to main, waits for Vercel to finish, then submits the
+# pages whose HTML changed in that push. Run it by hand with "all" to submit
+# every page in the sitemap once.
+name: IndexNow
+
+on:
+  push:
+    branches: [main]
+    paths: ['*.html', 'sitemap.xml']
+  workflow_dispatch:
+    inputs:
+      all:
+        description: 'Submit every URL in sitemap.xml'
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  submit:
+    runs-on: ubuntu-latest
+    env:
+      HOST: thesecondhalfguide.com
+      KEY: 607acdf79350857602beecd82e623bc4
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 50
+
+      - name: Pick the URLs to submit
+        env:
+          BEFORE: ${{ github.event.before }}
+          ALL: ${{ github.event_name == 'workflow_dispatch' && inputs.all }}
+        run: |
+          set -euo pipefail
+          if [ "$ALL" = "true" ]; then
+            grep -o '<loc>[^<]*</loc>' sitemap.xml | sed 's#</\?loc>##g' > urls.txt
+          else
+            if [ -z "${BEFORE:-}" ] || ! git cat-file -e "$BEFORE^{commit}" 2>/dev/null; then
+              echo "No earlier commit to compare with; nothing submitted."; : > urls.txt
+            else
+              git diff --name-only --diff-filter=AM "$BEFORE" "$GITHUB_SHA" -- '*.html' \
+                | grep -v '/' \
+                | grep -v -E '^(404|subscribed)\.html$' \
+                | sed -e 's#^index\.html$##' -e 's#\.html$##' \
+                | sed "s#^#https://$HOST/#" > urls.txt || true
+            fi
+          fi
+          echo "$(wc -l < urls.txt) URL(s) to submit"; cat urls.txt
+
+      - name: Wait for the deploy to go live
+        run: |
+          set -euo pipefail
+          [ -s urls.txt ] || exit 0
+          sleep 90
+          for i in $(seq 1 20); do
+            if [ "$(curl -fsS "https://$HOST/$KEY.txt" || true)" = "$KEY" ]; then exit 0; fi
+            sleep 30
+          done
+          echo "Key file not reachable at https://$HOST/$KEY.txt"; exit 1
+
+      - name: Submit to IndexNow
+        run: |
+          set -euo pipefail
+          [ -s urls.txt ] || exit 0
+          python3 - <<'PY'
+          import json, os, urllib.request
+          urls = [u.strip() for u in open('urls.txt') if u.strip()][:10000]
+          body = json.dumps({'host': os.environ['HOST'], 'key': os.environ['KEY'],
+                             'keyLocation': f"https://{os.environ['HOST']}/{os.environ['KEY']}.txt",
+                             'urlList': urls}).encode()
+          req = urllib.request.Request('https://api.indexnow.org/indexnow', data=body,
+                                       headers={'Content-Type': 'application/json; charset=utf-8'})
+          with urllib.request.urlopen(req, timeout=60) as r:
+              print('IndexNow answered', r.status, 'for', len(urls), 'URL(s)')
+          PY
