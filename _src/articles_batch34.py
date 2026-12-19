@@ -282,6 +282,8 @@ ARTICLES34['holiday-flying'] = {
         ('TSA &mdash; Acceptable identification at the TSA checkpoint',
          'https://www.tsa.gov/travel/security-screening/identification'),
         ('TSA &mdash; TSA ConfirmID', 'https://www.tsa.gov/tsaconfirm-id'),
+        ('U.S. Department of Transportation &mdash; Wheelchair and guided assistance',
+         'https://www.transportation.gov/individuals/aviation-consumer-protection/wheelchair-and-guided-assistance'),
         ('TSA &mdash; TSA Cares: special assistance during screening',
          'https://www.tsa.gov/travel/frequently-asked-questions/i-need-special-assistance-during-screening-whom-can-i-contact'),
         ('TSA &mdash; What can I bring? Medical',

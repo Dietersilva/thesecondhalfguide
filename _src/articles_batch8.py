@@ -1115,8 +1115,8 @@ ARTICLES8['rmd-deadline'] = {
         'It counts toward your RMD for the year, up to the amount given.',
         'It must go <strong>directly</strong> from the IRA to the charity. Money that passes through '
         'your hands first is an ordinary withdrawal, taxed as one.',
-        'It has to be a qualifying charity. Donor-advised funds and private foundations generally do '
-        'not count.',
+        'It has to go to a public charity of the kind the tax code lists. The law itself excludes '
+        'donor-advised funds and supporting organizations.',
     ]) + """
       <blockquote class="pull">
         <p>The deadline is 31 December, and it is a real one. Custodians get busy in the last week of
@@ -1156,6 +1156,8 @@ ARTICLES8['rmd-deadline'] = {
          'https://www.irs.gov/irb/2025-49_IRB'),
         ('IRS &mdash; Internal Revenue Bulletin 2026-48, Notice 2026-66 (2027 limits, including the $114,000 QCD limit)',
          'https://www.irs.gov/irb/2026-48_irb'),
+        ('26 U.S.C. &sect; 408(d)(8), qualified charitable distributions (Cornell Legal Information Institute)',
+         'https://www.law.cornell.edu/uscode/text/26/408'),
         ('Federal Register &mdash; Required Minimum Distributions, proposed regulations (19 July 2024)',
          'https://www.federalregister.gov/documents/2024/07/19/2024-14543/required-minimum-distributions'),
     ],

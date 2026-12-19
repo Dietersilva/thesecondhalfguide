@@ -289,9 +289,9 @@ ARTICLES11['medicare-advantage-oep'] = {
         'guaranteed-issue right — including a federal trial right if this is your first year on Medicare '
         'Advantage — or protections under your state&rsquo;s own rules; those are separate from OEP and '
         'worth checking on their own terms.',
-        'Outside those rights, depending on your state, a Medigap insurer may be able to ask about your '
-        'health and charge more or turn you down. Check whether you can get a Medigap policy '
-        '<strong>before</strong> you leave Advantage, not after.',
+        'Outside those rights, Medicare says you usually have no federal right to a Medigap policy, and an '
+        'insurer may be able to turn you down. Your State Insurance Department can say what state law adds. '
+        'Check whether you can get a policy <strong>before</strong> you leave Advantage, not after.',
         'Because it is one change only, use it deliberately — this is not a second AEP to shop around in, '
         'it is a single correction.',
     ]) + """
@@ -357,6 +357,8 @@ ARTICLES11['medicare-advantage-oep'] = {
          'https://www.medicare.gov/basics/costs/medicare-costs/avoid-penalties'),
         ('CMS &mdash; Medicare Part D 2027 national average monthly bid amount information (28 July 2026)',
          'https://www.cms.gov/newsroom/fact-sheets/medicare-part-d-2027-national-average-monthly-bid-amount-information'),
+        ('Medicare &mdash; Can I change my Medigap policy?',
+         'https://www.medicare.gov/health-drug-plans/medigap/ready-to-buy/change-policies'),
         ('Medicare &mdash; Reporting Medicare fraud &amp; abuse',
          'https://www.medicare.gov/basics/reporting-medicare-fraud-and-abuse'),
     ],
