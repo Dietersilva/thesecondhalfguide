@@ -1114,9 +1114,11 @@ ARTICLES8['rmd-deadline'] = {
         '(IRS Notice 2026-66). A married couple can each give that much from their own IRA.',
         'It counts toward your RMD for the year, up to the amount given.',
         'It must go <strong>directly</strong> from the IRA to the charity. Money that passes through '
-        'your hands first is an ordinary withdrawal, taxed as one.',
+        'your hands first is an ordinary withdrawal, taxed as one. It cannot come from an ongoing SEP or '
+        'SIMPLE IRA.',
         'It has to go to a public charity of the kind the tax code lists. The law itself excludes '
-        'donor-advised funds and supporting organizations.',
+        'donor-advised funds and supporting organizations, and most private foundations do not qualify. '
+        'Your IRA custodian can tell you whether a particular charity can receive one.',
     ]) + """
       <blockquote class="pull">
         <p>The deadline is 31 December, and it is a real one. Custodians get busy in the last week of
@@ -1151,6 +1153,7 @@ ARTICLES8['rmd-deadline'] = {
         ('Congressional Research Service &mdash; Qualified charitable distributions from IRAs',
          'https://www.congress.gov/crs-product/IF11377'),
         ('IRS &mdash; Form 5329', 'https://www.irs.gov/forms-pubs/about-form-5329'),
+        ('IRS &mdash; Publication 526, Charitable Contributions', 'https://www.irs.gov/publications/p526'),
         ('IRS &mdash; Instructions for Form 5329', 'https://www.irs.gov/instructions/i5329'),
         ('IRS &mdash; Internal Revenue Bulletin 2025-49, Notice 2025-67 (2026 limits, including the $111,000 QCD limit)',
          'https://www.irs.gov/irb/2025-49_IRB'),
