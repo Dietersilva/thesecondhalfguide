@@ -27,8 +27,8 @@ ARTICLES26['tsa-confirmid-fee'] = {
     'dek': 'Since 1 February, a domestic flyer without REAL ID or another accepted ID can pay $45 for '
            'TSA&rsquo;s backup identity check. It is optional, it does not guarantee you board, and it '
            'is paid in one place only.',
-    'meta': '5 minute read &middot; Checked against TSA&rsquo;s ConfirmID announcements and reporting',
-    'checked': CHECKED26,
+    'meta': '5 minute read &middot; Checked against the sources listed below',
+    'checked': '19 December 2026',
     'body': """      <p>Two things happened at American airports in the last eighteen months, and they are easy to
       blur together. On 7 May 2025 the REAL ID rule began to be fully enforced: a standard driver&rsquo;s
       license without the star no longer works as identification at a TSA checkpoint. Then on
@@ -42,12 +42,15 @@ ARTICLES26['tsa-confirmid-fee'] = {
         ('1 February 2026', 'When the ConfirmID fee began.'),
         ('$45', 'The fee for travelers 18 and older who cannot present REAL ID or another accepted '
                 'document. Using ConfirmID is optional.'),
-        ('10 days', 'How long one payment is valid, counted from the first travel date on the receipt.'),
+        ('10 days', 'How long one payment is valid, counted from the travel start date entered when '
+                    'paying.'),
         ('Pay.gov', 'The only place the fee is paid, reached through TSA.gov/ConfirmID.'),
+        ('Non-refundable', 'TSA says the fee is non-refundable under any circumstance.'),
         ('No guarantee', 'TSA says paying does not guarantee that your identity will be verified or that '
                          'you will be allowed through the checkpoint.'),
         ('7 May 2025', 'When full REAL ID enforcement began at TSA checkpoints.'),
         ('Under 18', 'Children are not required to show identification for domestic flights.'),
+        ('Up to 2 years', 'How long after expiration TSA currently accepts an otherwise acceptable ID.'),
     ]) + """
       <h2>What ConfirmID is</h2>
 
@@ -61,16 +64,27 @@ ARTICLES26['tsa-confirmid-fee'] = {
 
       <p>Paying does not buy certainty. TSA&rsquo;s own wording is that the fee does not guarantee
       successful verification. A traveler whose identity cannot be confirmed can still be turned away at
-      the checkpoint, and the fee is reported to be nonrefundable. For anyone with a flight to catch,
-      that is the sentence that matters.</p>
+      the checkpoint, and TSA says the fee is non-refundable under any circumstance. For anyone with a
+      flight to catch, that is the sentence that matters.</p>
+
+      <p>A few practical details from TSA&rsquo;s payment page. Someone else, such as a son or daughter,
+      can pay for you, but the traveler&rsquo;s legal name and travel start date have to be entered
+      correctly. Pay.gov takes a bank account, debit or credit card, Venmo or PayPal. Each adult traveling
+      without an accepted ID pays separately. Keep the confirmation email from Pay.gov, or print it or
+      take a screenshot, because that is what you show the officer.</p>
 
       <h2>What is accepted without the fee</h2>
 
       <p>A REAL ID-compliant license or identification card, which carries a star marking, is the common
       one. But a U.S. passport or passport card works without any fee, as do the DHS trusted-traveler
-      cards (Global Entry, NEXUS, SENTRI and FAST), a state-issued Enhanced Driver&rsquo;s License, and
-      military identification, including cards issued to dependents. TSA keeps the complete list on its
-      identification page, and it is the list to check before a flight, because it can change.</p>
+      cards (Global Entry, NEXUS, SENTRI and FAST), a state-issued Enhanced Driver&rsquo;s License, a
+      permanent resident card, and a U.S. Department of War (military) ID, including cards issued to
+      dependents. TSA keeps the complete list on its identification page, and it is the list to check
+      before a flight, because it can change.</p>
+
+      <p>One rule on that page helps people who think they are stuck: TSA currently accepts an ID from
+      the list for up to <strong>two years after it expires</strong>. A passport that expired less than two
+      years ago may still get you through domestic security without the fee.</p>
 
       <p>That has a practical consequence for the readers of this site. A passport card, which many
       people keep for a cruise, is an accepted document for a domestic flight. So is a Global Entry card,
@@ -137,6 +151,8 @@ ARTICLES26['tsa-confirmid-fee'] = {
 """,
     'sources': [
         ('TSA &mdash; TSA ConfirmID', 'https://www.tsa.gov/tsaconfirm-id'),
+        ('TSA &mdash; Acceptable identification at the TSA checkpoint',
+         'https://www.tsa.gov/travel/security-screening/identification'),
         ('TSA &mdash; TSA introduces new $45 fee option for travelers without REAL ID starting February 1 '
          '(1 December 2025)',
          'https://www.tsa.gov/news/press/releases/2025/12/01/tsa-introduces-new-45-fee-option-for-travelers-without-real-id'),

@@ -1025,8 +1025,8 @@ ARTICLES8['rmd-deadline'] = {
     'dek': 'At some point the tax deferral ends and the government wants its share. The age depends on '
            'your birth year, the first one has a trap in it, and there is a route that skips the tax '
            'entirely.',
-    'meta': '6 minute read &middot; 2026 figures verified against IRS rules',
-    'checked': '16 November 2026',
+    'meta': '7 minute read &middot; Checked against the sources listed below',
+    'checked': '19 December 2026',
     'body': """      <p>Most money in a traditional 401(k) or IRA has never been taxed. That was the deal: deduct it
       going in, pay on the way out. Required minimum distributions are the government collecting on the
       second half of that arrangement, and they are not optional.</p>
@@ -1043,18 +1043,24 @@ ARTICLES8['rmd-deadline'] = {
 """ + facts('The rules, in 2026 terms', [
         ('When they start', 'Age <strong>73</strong> if you were born between 1951 and 1959. Age '
                             '<strong>75</strong> if you were born in 1960 or later.'),
+        ('Due by 31 December 2026', 'Everyone already past their first year, which means anyone who '
+                                    'reached 73 in 2025 or earlier. If you turn 73 in 2026, your first '
+                                    'one may wait until 1 April 2027.'),
         ('The annual deadline', '31 December, every year after the first.'),
         ('The first one only', 'You may delay it to <strong>1 April</strong> of the following year '
                                '&mdash; which is where the trap is.'),
         ('Missing one', 'A <strong>25% excise tax</strong> on whatever you failed to withdraw. It drops '
                         'to 10% if you correct it within the IRS window, generally two years.'),
         ('Which accounts', 'Traditional IRAs, SEP and SIMPLE IRAs, and most workplace plans. Roth IRAs '
-                           'have never required them for the original owner.'),
+                           'and designated Roth accounts in a 401(k) or 403(b) do not require them while '
+                           'the original owner is alive. Inherited accounts follow separate rules.'),
+        ('Still working', 'A workplace plan may let you wait until the year you retire, unless you own '
+                          '5% or more of the employer. This never applies to an IRA.'),
         ('The charitable route', 'A qualified charitable distribution from an IRA, available from age '
                                  '<strong>70&frac12;</strong>, up to <strong>$111,000</strong> per '
                                  'person in 2026 &mdash; $222,000 for a married couple each giving from '
-                                 'their own IRA. The IRS has set the 2027 limit at $114,000, per '
-                                 'reporting on Notice 2026-66.'),
+                                 'their own IRA. The IRS has set the 2027 limit at $114,000 (Notice '
+                                 '2026-66).'),
     ]) + """
       <h2>The first-year trap</h2>
 
@@ -1078,8 +1084,14 @@ ARTICLES8['rmd-deadline'] = {
 
       <p>It used to be 50%, which was among the harshest penalties in the tax code. SECURE 2.0 cut it,
       and added something more useful: correct the mistake within the IRS's window, generally two years,
-      and the penalty falls to <strong>10%</strong>. There is also a waiver route &mdash; file Form 5329
-      promptly and show the miss had reasonable cause &mdash; and the IRS does grant it.</p>
+      and the penalty falls to <strong>10%</strong>. The IRS can also waive it entirely if the shortfall
+      came from a reasonable error and you are taking reasonable steps to fix it. You ask by filing Form
+      5329 with a letter of explanation. The waiver is a request the IRS decides, not an automatic
+      right.</p>
+
+      <p>One detail catches people who fix a miss in a later year. Under the IRS&rsquo;s proposed rules,
+      the catch-up withdrawal does not count toward that later year&rsquo;s own distribution. Both have
+      to come out.</p>
 
       <p>So a missed distribution is a problem to fix quickly rather than a catastrophe to panic about.
       The expensive version is the one nobody notices for years.</p>
@@ -1098,8 +1110,8 @@ ARTICLES8['rmd-deadline'] = {
 """ + check([
         'Available from age <strong>70&frac12;</strong> &mdash; earlier than RMDs begin, so there are '
         'years when you can do this before you are required to withdraw anything.',
-        'Up to <strong>$111,000</strong> per person in 2026, and $114,000 in 2027, per reporting on IRS '
-        'Notice 2026-66. A married couple can each give that much from their own IRA.',
+        'Up to <strong>$111,000</strong> per person in 2026 (IRS Notice 2025-67) and $114,000 in 2027 '
+        '(IRS Notice 2026-66). A married couple can each give that much from their own IRA.',
         'It counts toward your RMD for the year, up to the amount given.',
         'It must go <strong>directly</strong> from the IRA to the charity. Money that passes through '
         'your hands first is an ordinary withdrawal, taxed as one.',
@@ -1114,14 +1126,18 @@ ARTICLES8['rmd-deadline'] = {
       <h2>What to actually do</h2>
 
       <p><strong>Find your age.</strong> Born 1951 to 1959, it is 73. Born 1960 or later, it is 75. This
-      changed under SECURE 2.0 and a great deal of material still in circulation says 73 for everyone.</p>
+      changed under SECURE 2.0 and a great deal of material still in circulation says 73 for everyone.
+      The law&rsquo;s wording technically fits people born in 1959 to both ages; the IRS&rsquo;s proposed
+      rules settle it at 73.</p>
 
-      <p><strong>Do it in November.</strong> Not late December. Custodians are slow at year end,
-      paperwork gets returned, and the deadline does not care why the transfer failed to settle.</p>
+      <p><strong>Ask early, not in the last week.</strong> Custodians are slow at year end, paperwork
+      gets returned, and the deadline does not care why the transfer failed to settle. If 31 December is
+      close, ask your custodian today what its own cutoff is.</p>
 
-      <p><strong>If you have several accounts,</strong> the rules on which ones can be combined differ
-      between IRAs and workplace plans. This is the part where people miscalculate in good faith, and
-      it is worth asking your custodian rather than assuming.</p>
+      <p><strong>If you have several accounts,</strong> the rules on combining them differ. You work out
+      the amount for each traditional IRA separately, but you may take the total from any one or more of
+      your IRAs. 403(b) accounts work the same way among themselves. Each 401(k) and 457(b) plan has to
+      pay out its own amount, and a withdrawal from an IRA does not cover a 401(k)&rsquo;s.</p>
 
       <p><strong>The distinction is worth knowing before December,</strong> because the two routes are
       not interchangeable once the money has moved. A distribution that reaches you first is an ordinary
@@ -1135,6 +1151,13 @@ ARTICLES8['rmd-deadline'] = {
         ('Congressional Research Service &mdash; Qualified charitable distributions from IRAs',
          'https://www.congress.gov/crs-product/IF11377'),
         ('IRS &mdash; Form 5329', 'https://www.irs.gov/forms-pubs/about-form-5329'),
+        ('IRS &mdash; Instructions for Form 5329', 'https://www.irs.gov/instructions/i5329'),
+        ('IRS &mdash; Internal Revenue Bulletin 2025-49, Notice 2025-67 (2026 limits, including the $111,000 QCD limit)',
+         'https://www.irs.gov/irb/2025-49_IRB'),
+        ('IRS &mdash; Internal Revenue Bulletin 2026-48, Notice 2026-66 (2027 limits, including the $114,000 QCD limit)',
+         'https://www.irs.gov/irb/2026-48_irb'),
+        ('Federal Register &mdash; Required Minimum Distributions, proposed regulations (19 July 2024)',
+         'https://www.federalregister.gov/documents/2024/07/19/2024-14543/required-minimum-distributions'),
     ],
     'next': {'slug': 'irmaa',
              'title': 'The Medicare surcharge based on what you earned two years ago',
