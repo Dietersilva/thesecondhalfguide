@@ -223,8 +223,8 @@ ARTICLES11['medicare-advantage-oep'] = {
     'dek': 'Fall&rsquo;s Annual Enrollment Period isn&rsquo;t the only chance to change Medicare coverage. '
            'A second, narrower window opens every January &mdash; but only for people already on Medicare '
            'Advantage, and only once.',
-    'meta': '5 minute read &middot; Verified against CMS enrollment rules',
-    'checked': CHECKED11,
+    'meta': '6 minute read &middot; Checked against the sources listed below',
+    'checked': '19 December 2026',
     'body': """      <p>Most of what gets said about changing Medicare coverage points to the fall — the <a
       href="/open-enrollment">Annual Enrollment Period</a>, October 15 through December 7. That is the big
       one, but it is not the only one. A second, considerably narrower window opens every January, and it
@@ -289,9 +289,56 @@ ARTICLES11['medicare-advantage-oep'] = {
         'guaranteed-issue right — including a federal trial right if this is your first year on Medicare '
         'Advantage — or protections under your state&rsquo;s own rules; those are separate from OEP and '
         'worth checking on their own terms.',
+        'Outside those rights, Medicare says you usually have no federal right to a Medigap policy, and an '
+        'insurer may be able to turn you down. Your State Insurance Department can say what state law adds. '
+        'Check whether you can get a policy <strong>before</strong> you leave Advantage, not after.',
         'Because it is one change only, use it deliberately — this is not a second AEP to shop around in, '
         'it is a single correction.',
     ]) + """
+      <h2>If you are on Original Medicare and missed 7 December</h2>
+
+      <p>The January window does not cover you. To change before 15 October, you would need a Special
+      Enrollment Period, and Medicare lists several. Moving gives you a window that
+      runs for two full months after the move. Losing employer or union coverage gives you two full
+      months after the month it ends.</p>
+
+      <p>There is also a <strong>5-star Special Enrollment Period</strong>. If a Medicare Advantage plan,
+      drug plan or Cost Plan with a 5-star rating is offered where you live, you can switch into it once
+      between 8 December and 30 November of the following year. Medicare warns about one catch: moving
+      from an Advantage plan with drug coverage into a 5-star plan without it can leave you with no drug
+      coverage, and a late penalty later.</p>
+
+      <h2>The drug coverage penalty that never goes away</h2>
+
+      <p>Go <strong>63 days or more</strong> in a row without Part D or other creditable drug coverage
+      after your first chance to enroll, and Medicare adds a penalty when you do join. It is 1% of the
+      national base beneficiary premium for each month you went without, rounded to the nearest
+      $0.10, and it lasts for as long as you have Medicare drug coverage.</p>
+
+""" + facts('The Part D penalty, in numbers', [
+        ('63 days', 'A gap this long or longer in creditable drug coverage triggers the penalty.'),
+        ('$38.99', 'The national base beneficiary premium for 2026, the figure the penalty is worked out from.'),
+        ('$41.33', 'The same figure for 2027. It is a benchmark for the penalty, not what any plan charges.'),
+        ('$5.80 a month', 'Medicare&rsquo;s own example for 2027: a 14% penalty, after 14 months without coverage.'),
+        ('Creditable coverage', 'Drug coverage from an employer, union or other source that is similar in '
+                                'value to Part D. Coverage like that does not trigger the penalty.'),
+        ('Extra Help', 'People who qualify for Extra Help generally do not owe the penalty.'),
+    ]) + """
+      <h2>Before you use the January window</h2>
+
+""" + check([
+        'Your doctors and hospitals, checked against the new plan&rsquo;s network.',
+        'Every prescription, checked against the new plan&rsquo;s drug list, with its tier and any '
+        'prior-authorization rule.',
+        'Your pharmacy, and whether it is preferred or just in network.',
+        'The costs that matter: premium, deductible, copays and the plan&rsquo;s out-of-pocket maximum.',
+        'The date the change starts, which is the first of the month after the plan gets your request.',
+    ]) + """
+      <p>Medicare says it will never call you to sell you anything, and that it calls and asks for
+      personal information only in limited situations. If someone phones offering to &ldquo;fix&rdquo;
+      your enrollment, hang up and call 1-800-MEDICARE (1-800-633-4227) yourself. Your State Health
+      Insurance Assistance Program also gives one-on-one help.</p>
+
       <p>Two windows, seven months apart, serving different purposes — one broad and available to
       everyone with Medicare, the other narrower and available only to people already on Medicare
       Advantage who want to make one permitted change. Confusing which one applies to you is the easiest
@@ -302,6 +349,18 @@ ARTICLES11['medicare-advantage-oep'] = {
          'https://www.medicare.gov/publications/10050-medicare-and-you.pdf'),
         ('Medicare &mdash; Medicare Plan Finder',
          'https://www.medicare.gov/plan-compare/'),
+        ('Medicare &mdash; Understanding Medicare Advantage &amp; Medicare drug plan enrollment periods (March 2026)',
+         'https://www.medicare.gov/publications/11219-Understanding-Medicare-Advantage-Medicare-Drug-Plan-Enrollment-Periods.pdf'),
+        ('Medicare &mdash; Special Enrollment Periods',
+         'https://www.medicare.gov/basics/get-started-with-medicare/get-more-coverage/joining-a-plan/special-enrollment-periods'),
+        ('Medicare &mdash; Avoid late enrollment penalties',
+         'https://www.medicare.gov/basics/costs/medicare-costs/avoid-penalties'),
+        ('CMS &mdash; Medicare Part D 2027 national average monthly bid amount information (28 July 2026)',
+         'https://www.cms.gov/newsroom/fact-sheets/medicare-part-d-2027-national-average-monthly-bid-amount-information'),
+        ('Medicare &mdash; Can I change my Medigap policy?',
+         'https://www.medicare.gov/health-drug-plans/medigap/ready-to-buy/change-policies'),
+        ('Medicare &mdash; Reporting Medicare fraud &amp; abuse',
+         'https://www.medicare.gov/basics/reporting-medicare-fraud-and-abuse'),
     ],
     'next': {'slug': 'overpayment-clawback',
              'title': 'The Social Security overpayment letter, and the deadline inside it',

@@ -47,12 +47,15 @@ sources are the entire defense. Give that up and there is no site.
 Every load-bearing number gets checked against the issuing agency before it is
 written. Not "it sounds right," not "another site says so."
 
-**Known limitation:** in this sandbox, outbound requests to `medicare.gov`,
-`ssa.gov`, `irs.gov`, `cdc.gov` and similar are blocked at the proxy, so you
-cannot fetch a primary source directly. `WebSearch` works. So verification in
-practice means: search, and require **agreement across independent results
-that trace back to the agency**. Where results conflict or are thin, say so in
-the copy or leave the number out. Do not split the difference.
+**Replaced 19 December 2026.** This section used to say that, because the
+sandbox proxy blocks agency sites, verification could mean agreement across
+search results. That is no longer acceptable. Search snippets drop exceptions,
+penalties and effective dates, which is exactly where a reader over 55 gets
+hurt, and the 15 December 2026 drafts were held by an outside audit for that
+reason. **Search finds the page; only the full page verifies the fact.** Every
+draft now has to pass the publication gate in section 8. A shell `curl` still
+fails on agency hosts; a browser or a full-page fetch does not (see section 8
+for which tools reach which sites).
 
 Two rules learned the hard way:
 
@@ -282,6 +285,9 @@ Do not duplicate these. Check the list before proposing a topic.
 - `/wednesday-letters` — Reader correspondence
 - `/christmas-bird-count` — The Audubon Christmas Bird Count, and how a feeder count works
 - `/flying-with-a-grandchild-tsa` — TSA rules for a child and the adult, domestic flights
+- `/holiday-flying` — Holiday flying: FAA busiest day, TSA ID rules, TSA Cares, lithium batteries
+- `/holiday-gift-card-delivery-scams` — AARP holiday scam figures, gift cards and delivery texts
+- `/medicare-advantage-oep` also carries the "missed open enrollment" material: SEPs, 5-star SEP, Part D penalty
 
 This list is not exhaustive: it stops at the pages written before late 2026. Before proposing a topic, also list the root `*.html` files and read any close page.
 
@@ -346,5 +352,78 @@ description — the privacy policy is with an attorney.
   promo blocks on about 200 pages. That is expected, not a bug.
 - **Friday drafts**: write 2-3 articles, each from pages actually opened; leave out any number
   that could not be confirmed; no `[VERIFY]` text in a draft. Reader-facing text must not mention
-  this file or the internal claim tables.
+  this file or the internal claim tables. Every draft must pass section 8 before its PR opens.
+
+---
+
+## 8. The publication gate (permanent, added 19 December 2026)
+
+The owner's instruction after the 18 December audit: every amount, date and
+exception is checked on the **full official page**, and snippet-only sourcing is
+not acceptable. This gate applies to every new article, every edit to a live
+article, every recheck, every Friday run and every monthly audit. It overrides
+any routine prompt that says otherwise. Nothing is published, merged, posted or
+emailed without the owner's explicit approval.
+
+### Before anything is written
+
+1. **Check for a live page first.** List the root `*.html` files and read any
+   close page. If the topic is already covered, fix that page instead of writing
+   a new one. Two of the four 15 December drafts duplicated `/rmd-deadline` and
+   `/medicare-advantage-oep`; the third repeated `/christmas-bird-count`.
+2. **Check the premise** (section 2): does the rule still exist, in this form,
+   for these people?
+
+### Every material claim
+
+A material claim is any amount, limit, percentage, date, deadline, age, phone
+number, eligibility rule, exception, penalty or link a reader could act on.
+
+3. **Read it on the issuing organization's own full page**, not a search result,
+   an AI summary, a news story or another site's summary. Search is how you find
+   the page, never how you confirm the fact.
+4. **Classify it** in the PR's claim log as CONFIRMED, INCORRECT, INCOMPLETE,
+   OUTDATED or UNVERIFIED, with the source URL, the date checked and how it was
+   read (browser opened directly, or full-page fetch).
+5. **Anything not CONFIRMED stays out**, or is attributed in the copy to who said
+   it ("KFF reports") and kept out of fact tables. Never split the difference
+   between sources. A proposed rule is called a proposed rule.
+6. **Amounts**: the exact figure, its year, and whether it is per person, per
+   household, per month or per year.
+7. **Dates**: the year is stated, and countdowns ("you have 16 days") are never
+   used, because the page outlives the countdown.
+8. **Phone numbers and links**: read on the agency's own page, and the link opened
+   and loading. Never build or "fix" a URL by pattern.
+9. **Exceptions and penalties**: for every rule, look on the same page for who is
+   exempt, what happens if you miss it, and how it is corrected or appealed. This
+   is where snippets fail.
+10. **Surveys**: record who was surveyed, how many, when and how, and use the
+    survey's own wording. "Targeted by or experienced" is not "experienced". Do
+    not describe a survey of all adults as a finding about older adults.
+
+### Before the PR
+
+11. **Harm check**: read the piece as a reader who acts on it. Could anything cause
+    a missed deadline, a penalty, lost coverage, a health risk or lost money? Add
+    the warning or the exception, or cut the claim.
+12. **Newer information**: search once more for anything published since the
+    sources were read (a correction, an extension, a new figure).
+13. **Professional review**: tax, Medicare and legal pieces say plainly that they
+    are general information, and the PR says where the owner may want a
+    professional to look. Never claim a review that did not happen.
+14. **Record**: the article's `checked` date is the day its claims were actually
+    read on full pages, and its sources list holds those pages, primary first.
+15. **Then** build (`publish.py --check`, then `publish.py`), push a branch, open a
+    PR with the claim log, and stop. The owner merges.
+
+### Which tools reach which sites (as of 19 December 2026)
+
+- The cloud browser (`mcp__remote-browser__*`) opened irs.gov, ssa.gov and
+  federalregister.gov directly. tsa.gov and aarp.org refuse it.
+- `WebFetch` read medicare.gov, cms.gov, consumer.ftc.gov, faa.gov and irs.gov
+  pages in full. It refused tsa.gov and aarp.org.
+- tsa.gov and aarp.org were read in the owner's own Chrome, with his permission
+  for that session. Without that, a claim that rests only on those sites stays
+  UNVERIFIED.
+- Do not open PDFs in a browser pane; use a full-page fetch for those.
 

@@ -49,6 +49,7 @@ CLUSTERS = [
      'medical-equipment-fraud', 'aca-unauthorized-enrollment', 'cola-scam'],
     ['five-minute-rule', 'bank-imposter-scam', 'gold-courier-scam', 'voice-cloning', 'romance-scams',
      'qr-parking-scam', 'ftc-older-adults-fraud-report'],
+    ['holiday-gift-card-delivery-scams', 'five-minute-rule', 'qr-parking-scam', 'ftc-older-adults-fraud-report'],
     # Aging in place
     ['aging-in-place', 'falls', 'driving', 'hearing-aids', 'downsizing-math', 'long-term-care'],
     ['falls', 'aging-in-place', 'pickleball-injuries', 'vaccine-ages', 'wellness-visit'],
@@ -64,6 +65,7 @@ CLUSTERS = [
     ['grandparent-529-fafsa', 'long-distance', 'skip-gen-travel', 'on-call', 'free-college'],
     ['skip-gen-travel', 'the-big-trip', 'long-distance'],
     ['flying-with-a-grandchild-tsa', 'skip-gen-travel', 'airport-help', 'tsa-confirmid-fee', 'travel-medications'],
+    ['holiday-flying', 'tsa-confirmid-fee', 'airport-help', 'travel-medications', 'airport-security'],
     ['christmas-bird-count', 'aging-in-place', 'go-go-years', 'long-distance'],
     ['approaching-60', 'senior-age', 'social-security-62', 'medicare-enrollment', 'catch-up-60-63'],
     ['senior-age', 'approaching-60', 'parks-pass', 'senior-travel-discounts'],
