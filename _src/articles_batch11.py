@@ -289,9 +289,11 @@ ARTICLES11['medicare-advantage-oep'] = {
         'guaranteed-issue right — including a federal trial right if this is your first year on Medicare '
         'Advantage — or protections under your state&rsquo;s own rules; those are separate from OEP and '
         'worth checking on their own terms.',
-        'Outside those rights, Medicare says you usually have no federal right to a Medigap policy, and an '
-        'insurer may be able to turn you down. Your State Insurance Department can say what state law adds. '
-        'Check whether you can get a policy <strong>before</strong> you leave Advantage, not after.',
+        'Outside those rights, Medicare says an insurer is allowed to deny you a policy if you do not meet '
+        'its medical underwriting requirements, and that you may have to pay more. Your State Insurance '
+        'Department can say what state law adds, and your State Health Insurance Assistance Program can '
+        'walk through it with you. Check whether you can get a policy <strong>before</strong> you leave '
+        'Advantage, not after.',
         'Because it is one change only, use it deliberately — this is not a second AEP to shop around in, '
         'it is a single correction.',
     ]) + """
@@ -357,6 +359,10 @@ ARTICLES11['medicare-advantage-oep'] = {
          'https://www.medicare.gov/basics/costs/medicare-costs/avoid-penalties'),
         ('CMS &mdash; Medicare Part D 2027 national average monthly bid amount information (28 July 2026)',
          'https://www.cms.gov/newsroom/fact-sheets/medicare-part-d-2027-national-average-monthly-bid-amount-information'),
+        ('State Health Insurance Assistance Programs (federally funded by the Administration for Community Living) &mdash; About SHIPs',
+         'https://www.shiphelp.org/what-we-do/about-ships/'),
+        ('Medicare &mdash; Get ready to buy a Medigap policy',
+         'https://www.medicare.gov/health-drug-plans/medigap/ready-to-buy'),
         ('Medicare &mdash; Can I change my Medigap policy?',
          'https://www.medicare.gov/health-drug-plans/medigap/ready-to-buy/change-policies'),
         ('Medicare &mdash; Reporting Medicare fraud &amp; abuse',

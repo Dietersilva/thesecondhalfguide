@@ -237,8 +237,10 @@ ARTICLES34['holiday-flying'] = {
 
       <p><strong>Help getting through the airport comes from the airline.</strong> A wheelchair from the
       curb to the gate, an escort between connecting flights, or help boarding is arranged with the
-      airline, not with TSA. <a href="/airport-help">The airport help page</a> covers what you are
-      entitled to and how to ask for it.</p>
+      airline, not with TSA. Under the Department of Transportation&rsquo;s rules the airline cannot charge
+      for help the rules require. DOT suggests telling the airline what you need when you book, then
+      telling airline staff when you arrive, because otherwise they will not know you are the person who
+      asked. <a href="/airport-help">The airport help page</a> covers what you are entitled to.</p>
 
       <h2>Medications, devices and gifts</h2>
 
@@ -284,6 +286,8 @@ ARTICLES34['holiday-flying'] = {
         ('TSA &mdash; TSA ConfirmID', 'https://www.tsa.gov/tsaconfirm-id'),
         ('U.S. Department of Transportation &mdash; Wheelchair and guided assistance',
          'https://www.transportation.gov/individuals/aviation-consumer-protection/wheelchair-and-guided-assistance'),
+        ('eCFR &mdash; 14 CFR 382.31, no charges for required accommodations',
+         'https://www.ecfr.gov/current/title-14/chapter-II/subchapter-D/part-382/subpart-B/section-382.31'),
         ('TSA &mdash; TSA Cares: special assistance during screening',
          'https://www.tsa.gov/travel/frequently-asked-questions/i-need-special-assistance-during-screening-whom-can-i-contact'),
         ('TSA &mdash; What can I bring? Medical',
