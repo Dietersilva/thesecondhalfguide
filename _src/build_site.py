@@ -363,8 +363,8 @@ TITLE_OVERRIDES = {
     '/prescription-payment-plan': 'Medicare Prescription Payment Plan: Same Cap, Monthly',
     '/earnings-test': 'Social Security Earnings Test 2027: $25,560 and $67,920',
     '/tsa-confirmid-fee': 'TSA $45 ID Fee (ConfirmID): Who Pays and Who Does Not',
-    '/tax-numbers-2027': '2027 Tax Numbers: Standard Deduction, Brackets, Age 65 Add-On',
-    '/retirement-limits-2027': '2027 Retirement Limits: 401(k) $25,500, IRA $7,500, Catch-Ups',
+    '/tax-numbers-2027': '2027 Tax Numbers: Standard Deduction, Brackets, 65+ Add-On',
+    '/retirement-limits-2027': '2027 Limits: 401(k) $25,500, IRA $7,500 and Catch-Ups',
     '/medicaid-work-requirements': 'Medicaid Work Requirements 2027: Ages 19-64',
     '/wiser-prior-authorization': 'WISeR: Payment Review in Original Medicare, Six States',
     '/eclipse-2027': '2 August 2027 Total Solar Eclipse: Path and Duration',
@@ -382,6 +382,20 @@ TITLE_OVERRIDES = {
     '/parks-pass': 'Is the National Parks Senior Pass Still a Great Deal?',
     '/spousal-benefits': 'Social Security Spousal Benefits: What You&rsquo;re Entitled To',
     '/ssi-wage-reporting': 'Social Security&rsquo;s Automatic Wage Reporting, and Its Limits',
+    # Dec 21 2026 weekly report: titles under 30 or over 60 characters.
+    '/aging': 'Aging in Place: Home Safety, Falls, Downsizing and Driving',
+    '/travel': 'Travel and Senior Discounts: Airports, Passports, Cruises',
+    '/widows-penalty': 'The Widow&rsquo;s Penalty: Lower Income, Narrower Tax Brackets',
+    '/wednesday-letters': 'The Wednesday Letters: Fiction from The Second Half Guide',
+    '/paperwork': 'Paperwork: Wills, Beneficiary Forms, Power of Attorney',
+    '/privacy': 'Privacy Policy and Terms of Use for The Second Half Guide',
+    '/family': 'Grandparenting and Staying Close to Family',
+    '/the-big-trip': 'The Big Trip, Done Right: The Logistics That Decide It',
+    '/approaching-60': 'Approaching 60: What Actually Changes, and What Doesn&rsquo;t',
+    '/medicare-gaps': 'What Medicare Doesn&rsquo;t Cover: Teeth, Eyes and Ears',
+    '/flying-with-a-grandchild-tsa': 'Flying With a Grandchild: TSA Rules for the Child and You',
+    '/standard-deduction-65': 'Standard Deduction Over 65 in 2026: How Three Amounts Stack',
+    '/hearing-aids': 'Hearing Aids: What the Over-the-Counter Rule Changed',
 }
 
 # --- Latest ------------------------------------------------------------------
@@ -1410,7 +1424,7 @@ def main():
         # above, so they would otherwise be missing from search.
         index += [
             {'t': 'Retirement Calculator: Social Security at 62, 65 or 67',
-             'd': 'Compare claiming Social Security at 62, 65 and 67, then see the effect on retirement savings, spending gaps, work income, Medicare timing and household strategy.',
+             'd': 'Compare claiming Social Security at 62, 65 and 67 and see the effect on retirement savings, spending gaps, work income, Medicare timing and household strategy.',
              'u': '/retirement-strategy-model'},
             {'t': 'Why We Built The Second Half Retirement Planner',
              'd': 'Most retirement calculators stop at the Social Security check. This one follows the decision into savings, spending, work, couples and Medicare timing.',
