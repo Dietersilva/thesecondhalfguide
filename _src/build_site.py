@@ -697,6 +697,20 @@ def _scope(css):
 
 REDESIGN_CSS = _scope(REDESIGN_CSS)
 
+# Contrast fixes (WCAG AA, 4.5:1 for normal text), added 21 Dec 2026 after a
+# PageSpeed Insights accessibility check. Written unscoped and appended last on
+# purpose: the per-template rules they correct are body.<layout> scoped, which
+# beats the `body footer a` rule above, so the dark footer's links rendered in
+# --ink-soft at 2.05:1. Print styles keep winning through their !important.
+REDESIGN_CSS += """
+body.hub footer a, body.doc footer a, body.article footer a { color: #E9E6D8; }
+body.hub footer a:hover, body.doc footer a:hover, body.article footer a:hover { color: #FBE4B8; }
+body.article .eyebrow { color: var(--pine-strong); }
+body.article .byline span { color: var(--ink-soft); }
+body.article .next-up a.btn { background: var(--pine-strong); }
+body.article .next-up a.btn:hover { background: #245543; }
+"""
+
 SEARCH_SVG = ('<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" '
               'stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>')
 
