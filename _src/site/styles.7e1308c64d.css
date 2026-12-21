@@ -1483,6 +1483,13 @@ body .article-head .dek, body .page-head .dek { margin-left: 0; margin-right: 0;
 @media (min-width: 1180px) {body main .wrap:has(.toc-side) { max-width: 1040px; }body main .wrap:has(.toc-side) .article-head { margin-left: 286px; }body .toc-side { float: left; position: sticky; top: 150px; width: 250px; margin: 6px 36px 0 0; }body .prose { display: flow-root; } }
 @media print {body .toc-side { display: none; } }
 
+body.hub footer a, body.doc footer a, body.article footer a { color: #E9E6D8; }
+body.hub footer a:hover, body.doc footer a:hover, body.article footer a:hover { color: #FBE4B8; }
+body.article .eyebrow { color: var(--pine-strong); }
+body.article .byline span { color: var(--ink-soft); }
+body.article .next-up a.btn { background: var(--pine-strong); }
+body.article .next-up a.btn:hover { background: #245543; }
+
 body.hub .house, body.article .house, body.doc .house {
   display: block; margin: 44px 0; padding: 24px 28px; text-decoration: none;
   background: var(--surface-2); border-radius: var(--radius);
