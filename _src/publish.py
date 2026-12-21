@@ -67,10 +67,21 @@ def install_static_tools():
     current = sorted(f for f in os.listdir(SITE) if re.fullmatch(r'styles\.[0-9a-f]{10}\.css', f))
     if len(current) != 1:
         sys.exit(f'expected exactly one hashed stylesheet in {SITE}, found {current}')
+    # They also skip build_site.py's <head>, so they never got the Google Analytics tag and
+    # visits to them went uncounted. Copy the exact GA block the built pages carry (loader,
+    # inline config, sign-up tracker), so the inline config's CSP hash is the one already in
+    # vercel.json and the two pages can never drift from the rest of the site.
+    ga_block = re.search(r'<script async src="https://www\.googletagmanager\.com/gtag/js\?id=[^"]+"></script>\n'
+                         r'<script>window\.dataLayer.*?</script>\n'
+                         r'<script defer src="/signup-track\.js"></script>\n',
+                         read(os.path.join(SITE, 'index.html')), re.S)
     for name in STATIC_TOOLS:
         if name.endswith('.html'):
             path = os.path.join(SITE, name)
-            write(path, re.sub(r'/styles\.[0-9a-f]{10}\.css', '/' + current[0], read(path)))
+            html = re.sub(r'/styles\.[0-9a-f]{10}\.css', '/' + current[0], read(path))
+            if ga_block and 'googletagmanager.com/gtag/js' not in html:
+                html = html.replace('</head>', ga_block.group(0) + '</head>', 1)
+            write(path, html)
 
     vercel = os.path.join(SITE, 'vercel.json')
     cfg = read(vercel)
