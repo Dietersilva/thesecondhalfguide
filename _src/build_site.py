@@ -96,6 +96,10 @@ DESCRIPTIONS = {
     '/star-ratings-2027': "CMS published the 2027 Medicare Star Ratings on October 8. What the 71% figure measures, what a contract rating covers, and what it can't say about your plan.",
     '/dme-prior-authorization': "From October 15, CMS requires some new equipment suppliers to get approval before delivering and billing certain items. Who it covers and what patients see.",
     '/glp1-bridge': "Through 2027, some Part D members can get certain weight-loss GLP-1 drugs for $50 a month. The drug list, criteria, exclusions and how approval works.",
+    '/winter-flight-cancellation-refund': "Airline cancelled your flight, even for weather? Federal rules let you take a refund instead of a voucher: the 7- and 20-day limits and how to claim it.",
+    '/new-drug-plan-first-weeks': "New Medicare drug plan in January? The one-time temporary refill, the 90-day window, the 72-hour decision clock and the 65-day appeal deadline.",
+    '/winter-heating-safety-60': "Winter heating safety after 60: safe room temperatures, hypothermia signs, carbon monoxide alarms, space heater rules and where to find heating bill help.",
+    '/free-tax-help-60-ip-pin': "Free tax help for people 60 and older (TCE, AARP Tax-Aide, VITA), what to bring, and how to get an IRS IP PIN during the year-end outage.",
     '/holiday-gift-card-delivery-scams': "Gift cards drained before you give them, fake delivery texts, fake charities: AARP's 2026 holiday scam figures and what the FTC says to do.",
     '/holiday-flying': "The FAA expects 305,000+ holiday flights, nearly 50,000 on 23 December. TSA's ID rules, the $45 ConfirmID fee, TSA Cares and lithium batteries.",
     '/medicare-immigration-status-2027': "A 2025 law limits Medicare to four citizenship and immigration groups. Coverage may end 1 February 2027; SSA allows 60 days to appeal. The rule and dates.",
@@ -355,6 +359,10 @@ TITLE_OVERRIDES = {
     '/payment-dates-january-2027': 'Social Security Payment Dates: Dec 2026 and Jan 2027',
     '/snap-work-requirements-55-64': 'SNAP Work Rules Now Reach Age 64: The 3-Month Limit',
     '/medicare-immigration-status-2027': 'Medicare Eligibility and Immigration Status: Feb 1, 2027',
+    '/winter-flight-cancellation-refund': 'Flight Cancelled for Weather? You Can Still Get a Refund',
+    '/new-drug-plan-first-weeks': 'New Medicare Drug Plan: The Temporary Refill Rule',
+    '/winter-heating-safety-60': 'Winter Heating Safety After 60: Cold, CO and Heaters',
+    '/free-tax-help-60-ip-pin': 'Free Tax Help at 60+ and the IRS IP PIN',
     '/holiday-gift-card-delivery-scams': 'Holiday Gift Card and Delivery Text Scams: AARP 2026',
     '/holiday-flying': 'Holiday Flying 2026: Busiest Day, TSA ID Rules, Help',
     '/irmaa-2027': '2027 IRMAA Brackets: Surcharge Starts at $112,000 / $224,000',
@@ -404,6 +412,7 @@ TITLE_OVERRIDES = {
 # time-ordered view of the same pages, not a separate place things live in for a
 # week. Add new slugs to the top as they publish.
 LATEST = [
+    '/winter-flight-cancellation-refund', '/new-drug-plan-first-weeks', '/winter-heating-safety-60', '/free-tax-help-60-ip-pin',
     '/holiday-flying', '/holiday-gift-card-delivery-scams',
     '/medicare-immigration-status-2027', '/snap-work-requirements-55-64', '/payment-dates-january-2027', '/christmas-bird-count', '/flying-with-a-grandchild-tsa',
     '/part-b-premium-2027', '/irmaa-2027', '/tax-numbers-2027', '/retirement-limits-2027',
