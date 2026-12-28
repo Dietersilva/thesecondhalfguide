@@ -97,6 +97,7 @@ DESCRIPTIONS = {
     '/star-ratings-2027': "CMS published the 2027 Medicare Star Ratings on October 8. What the 71% figure measures, what a contract rating covers, and what it can't say about your plan.",
     '/dme-prior-authorization': "From October 15, CMS requires some new equipment suppliers to get approval before delivering and billing certain items. Who it covers and what patients see.",
     '/glp1-bridge': "Through 2027, some Part D members can get certain weight-loss GLP-1 drugs for $50 a month. The drug list, criteria, exclusions and how approval works.",
+    '/benefits-at-55': "A few programs truly open at 55, from paid volunteer roles and job training to PACE and an HSA catch-up. Many others start later or depend on income.",
     '/winter-flight-cancellation-refund': "Airline cancelled your flight, even for weather? Federal rules let you take a refund instead of a voucher: the 7- and 20-day limits and how to claim it.",
     '/new-drug-plan-first-weeks': "New Medicare drug plan in January? The one-time temporary refill, the 90-day window, the 72-hour decision clock and the 65-day appeal deadline.",
     '/winter-heating-safety-60': "Winter heating safety after 60: safe room temperatures, hypothermia signs, carbon monoxide alarms, space heater rules and where to find heating bill help.",
@@ -360,6 +361,7 @@ TITLE_OVERRIDES = {
     '/payment-dates-january-2027': 'Social Security Payment Dates: Dec 2026 and Jan 2027',
     '/snap-work-requirements-55-64': 'SNAP Work Rules Now Reach Age 64: The 3-Month Limit',
     '/medicare-immigration-status-2027': 'Medicare Eligibility and Immigration Status: Feb 1, 2027',
+    '/benefits-at-55': 'Benefits at 55: What Starts Now and What Waits to 62 or 65',
     '/winter-flight-cancellation-refund': 'Flight Cancelled for Weather? You Can Still Get a Refund',
     '/new-drug-plan-first-weeks': 'New Medicare Drug Plan: The Temporary Refill Rule',
     '/winter-heating-safety-60': 'Winter Heating Safety After 60: Cold, CO and Heaters',
@@ -413,6 +415,7 @@ TITLE_OVERRIDES = {
 # time-ordered view of the same pages, not a separate place things live in for a
 # week. Add new slugs to the top as they publish.
 LATEST = [
+    '/benefits-at-55',
     '/winter-flight-cancellation-refund', '/new-drug-plan-first-weeks', '/winter-heating-safety-60', '/free-tax-help-60-ip-pin',
     '/holiday-flying', '/holiday-gift-card-delivery-scams',
     '/medicare-immigration-status-2027', '/snap-work-requirements-55-64', '/payment-dates-january-2027', '/christmas-bird-count', '/flying-with-a-grandchild-tsa',

@@ -66,6 +66,7 @@ CLUSTERS = [
     ['skip-gen-travel', 'the-big-trip', 'long-distance'],
     ['flying-with-a-grandchild-tsa', 'skip-gen-travel', 'airport-help', 'tsa-confirmid-fee', 'travel-medications'],
     ['holiday-flying', 'tsa-confirmid-fee', 'airport-help', 'travel-medications', 'airport-security'],
+    ['benefits-at-55', 'senior-age', 'approaching-60', 'snap-work-requirements-55-64', 'rule-of-55', 'hsa-medicare-timing'],
     ['winter-flight-cancellation-refund', 'holiday-flying', 'airport-help', 'travel-insurance', 'search-ad-scam', 'tsa-confirmid-fee'],
     ['new-drug-plan-first-weeks', 'medicare-advantage-oep', 'drug-cap', 'prescription-payment-plan', 'open-enrollment', 'anoc-letter'],
     ['winter-heating-safety-60', 'aging-in-place', 'falls', 'wellness-visit', 'vaccine-ages'],
