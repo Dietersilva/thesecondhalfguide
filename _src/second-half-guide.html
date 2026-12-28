@@ -282,6 +282,15 @@
     color: var(--ink-soft);
     margin: 0;
   }
+  .follow-cta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 16px;
+    margin-top: 20px;
+  }
+  .follow-cta-note { font-size: 16px; color: var(--ink-soft); }
+  .follow-cta-note a { color: var(--pine-strong); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
   .start-here {
     display: flex;
     align-items: center;
@@ -618,6 +627,10 @@
       <div class="section-head">
         <h2>What we're covering</h2>
         <p>{{ARTICLE_COUNT}} pieces published so far &mdash; the dates, thresholds and dollar figures worth knowing as you approach 60, plus the parts of this stage that have nothing to do with paperwork. Tell us what to write next in the form below.</p>
+        <div class="follow-cta">
+          <a class="btn btn-ghost" href="/follow#follow-all">Follow new articles &rarr;</a>
+          <span class="follow-cta-note">Free, in a feed reader app. No email needed. <a href="/follow">How it works</a></span>
+        </div>
       </div>
 
       <a class="start-here" href="https://claude.ai/code/artifact/7ccf5206-2e2c-42c9-a49c-cbb27d5f88b5">
