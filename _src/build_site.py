@@ -1088,8 +1088,10 @@ body.topic .topic-aside h2 { font-size: 15px; letter-spacing: .06em; text-transf
 body.topic .topic-intro { font-size: 16.5px; line-height: 1.65; color: var(--ink); margin: 0; }
 body.topic .topic-intro p { margin: 0 0 12px; }
 body.topic .topic-intro a { color: var(--pine-strong); text-decoration: underline; text-underline-offset: 3px; }
-body.topic .topic-follow { display: flex; margin-top: 20px; padding: 12px 16px; min-height: 48px; align-items: center; font-size: 16px; font-weight: 700; color: #1F3A2F; background: #fff; border: 2px solid #F2B24D; border-radius: 10px; text-decoration: none; }
-body.topic .topic-follow:hover { border-color: var(--pine-strong); }
+body.topic .topic-follow-wrap { margin: 16px 0 0; }
+body.topic .topic-follow { display: inline-flex; align-items: center; min-height: 48px; padding: 10px 18px; font-size: 16px; font-weight: 700; color: #fff; border: 2px solid #E4EFE9; border-radius: 10px; text-decoration: none; }
+body.topic .topic-follow:hover { background: rgba(255,255,255,0.12); }
+body.topic .topic-follow:focus-visible { outline: 3px solid #F2B24D; outline-offset: 2px; }
 body.topic .topic-back { display: inline-flex; margin-top: 18px; font-size: 15px; font-weight: 700; color: var(--pine-strong); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
 @media (max-width: 900px) {
   body.topic .topic-band-in { grid-template-columns: 1fr; gap: 24px; padding: 32px 18px 36px; }
@@ -1137,6 +1139,7 @@ def hub_page(cat):
         <h1>{cat['name']}</h1>
         <p class="dek">{cat['blurb']}</p>
         <p class="count">{n} {plural} in this topic</p>
+        <p class="topic-follow-wrap"><a class="topic-follow" href="/follow#follow-{cat['slug']}">Follow new articles in this topic &rarr;</a></p>
       </div>
       <img class="topic-banner" src="/images/photo/{cat['slug']}.jpg" alt="" width="900" height="600">
     </div>
@@ -1148,7 +1151,6 @@ def hub_page(cat):
     <aside class="topic-aside">
       <h2>About this topic</h2>
       <div class="topic-intro">{HUB_INTROS.get(cat['slug'], '')}</div>
-      <a class="topic-follow" href="/follow#follow-{cat['slug']}">Follow new {cat['name']} articles &rarr;</a>
       <a class="topic-back" href="/">&larr; All topics</a>
     </aside>
   </div>
