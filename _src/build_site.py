@@ -43,6 +43,7 @@ DESCRIPTIONS = {
     # listed here falls back to the page dek, which is usually too long.
     '/': 'Smart, practical information for people roughly 55–70 — the dates, thresholds and dollar figures of the ten years surrounding retirement, checked and dated.',
     '/medigap-window': 'The one-time six-month Medigap window: when it starts, what guaranteed issue means, and what insurers may ask about your health once it closes.',
+    '/follow': 'Follow new Second Half Guide articles for the whole site or one topic, free in a feed reader app. No sign-up and no email needed. Here is how.',
     '/numbers': 'The real phone numbers for Medicare, Social Security, fraud reporting and local help — checked, with hours, and printable for the kitchen drawer.',
     '/rmd-deadline': 'Required minimum distributions in 2026: the age by birth year, the first-year trap, the 25% penalty, and the charitable route that skips the tax.',
     '/404': 'The page you asked for could not be found. Search the guide, pick a topic, or start from the home page.',
@@ -888,7 +889,7 @@ def json_ld(path, title, desc, canonical, headline, body, published=None,
         node = {'@type': 'WebSite', 'name': 'The Second Half Guide',
                 'url': ORIGIN + '/', 'description': desc, 'publisher': PUBLISHER,
                 'inLanguage': 'en-US'}
-    elif cls == 'doc':
+    elif cls == 'doc' or path == '/follow':
         node = {'@type': 'ProfilePage' if path == '/about' else 'WebPage',
                 'name': headline, 'url': canonical, 'description': desc,
                 'publisher': PUBLISHER, 'inLanguage': 'en-US'}
@@ -999,7 +1000,7 @@ DISCLAIMER_P_RE = re.compile(r'<p><strong>This is general information.*?</p>', r
 def layout_class(path):
     if path == '/': return 'hub'
     if path in ('/about', '/contact', '/privacy', '/numbers', '/subscribed', '/404'): return 'doc'
-    if path == '/search' or path.lstrip('/') in CATEGORY_SLUGS: return 'topic'
+    if path in ('/search', '/follow') or path.lstrip('/') in CATEGORY_SLUGS: return 'topic'
     return 'article'
 
 
@@ -1087,6 +1088,10 @@ body.topic .topic-aside h2 { font-size: 15px; letter-spacing: .06em; text-transf
 body.topic .topic-intro { font-size: 16.5px; line-height: 1.65; color: var(--ink); margin: 0; }
 body.topic .topic-intro p { margin: 0 0 12px; }
 body.topic .topic-intro a { color: var(--pine-strong); text-decoration: underline; text-underline-offset: 3px; }
+body.topic .topic-follow-wrap { margin: 16px 0 0; }
+body.topic .topic-follow { display: inline-flex; align-items: center; min-height: 48px; padding: 10px 18px; font-size: 16px; font-weight: 700; color: #fff; border: 2px solid #E4EFE9; border-radius: 10px; text-decoration: none; }
+body.topic .topic-follow:hover { background: rgba(255,255,255,0.12); }
+body.topic .topic-follow:focus-visible { outline: 3px solid #F2B24D; outline-offset: 2px; }
 body.topic .topic-back { display: inline-flex; margin-top: 18px; font-size: 15px; font-weight: 700; color: var(--pine-strong); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
 @media (max-width: 900px) {
   body.topic .topic-band-in { grid-template-columns: 1fr; gap: 24px; padding: 32px 18px 36px; }
@@ -1134,6 +1139,7 @@ def hub_page(cat):
         <h1>{cat['name']}</h1>
         <p class="dek">{cat['blurb']}</p>
         <p class="count">{n} {plural} in this topic</p>
+        <p class="topic-follow-wrap"><a class="topic-follow" href="/follow#follow-{cat['slug']}">Follow new articles in this topic &rarr;</a></p>
       </div>
       <img class="topic-banner" src="/images/photo/{cat['slug']}.jpg" alt="" width="900" height="600">
     </div>
@@ -1261,6 +1267,249 @@ def search_page():
 """
 
 
+# ---------------------------------------------------------------------------
+# RSS feeds and the Follow page (added 28 December 2026).
+#
+# /feeds/all.xml lists every article; /feeds/<category>.xml lists one topic,
+# taken from the same homepage topic-grid that drives the hub pages, so a feed
+# can never disagree with its hub. Items are newest first, by the same date
+# the JSON-LD reports as datePublished. lastBuildDate is the newest item's
+# date, not the build time, so an unchanged site builds unchanged feeds.
+# /follow explains feeds in plain words for readers who have never used one.
+# ---------------------------------------------------------------------------
+FEED_UPDATED = '2026-12-28'  # the day the Follow page's wording last changed
+FEED_ALL_NAME = 'The Second Half Guide: all new articles'
+
+
+def feed_path(key):
+    return f'/feeds/{key}.xml'
+
+
+def feed_title(cat):
+    if cat is None:
+        return FEED_ALL_NAME
+    return 'The Second Half Guide: ' + html_mod.unescape(cat['name'])
+
+
+def feed_link_tag(key, title):
+    return (f'<link rel="alternate" type="application/rss+xml" '
+            f'title="{html_mod.escape(title)}" href="{ORIGIN}{feed_path(key)}">\n')
+
+
+# Reader apps, checked on their own sites on 28 December 2026.
+FEED_READERS = (
+    ('Feedly', 'https://feedly.com/news-reader',
+     'Has a free plan. Works in a web browser, and has iPhone and Android apps.'),
+    ('NetNewsWire', 'https://netnewswire.com/',
+     'Free, for Mac, iPhone and iPad.'),
+)
+
+FOLLOW_PAGE_CSS = """
+.follow-hero { padding: 52px 0 8px; }
+.follow-hero h1 { font-family: 'Public Sans', system-ui, sans-serif; font-weight: 700; font-size: clamp(34px, 5vw, 50px); line-height: 1.06; margin: 0 0 14px; text-wrap: balance; }
+.follow-hero .dek { font-size: 19px; line-height: 1.6; color: var(--ink-soft); margin: 0 0 8px; max-width: 58ch; }
+.follow-sec { padding: 22px 0 6px; }
+.follow-sec h2 { font-family: 'Public Sans', system-ui, sans-serif; font-weight: 700; font-size: 26px; margin: 0 0 12px; }
+.follow-sec p, .follow-sec li { font-size: 18px; line-height: 1.65; color: var(--ink); }
+.follow-sec p { margin: 0 0 12px; }
+.follow-sec ol, .follow-sec ul.follow-apps { margin: 0 0 12px; padding-left: 1.4em; }
+.follow-sec li { margin: 0 0 8px; }
+.follow-sec a { color: var(--pine-strong); text-decoration: underline; text-underline-offset: 3px; }
+.follow-note { font-size: 16px !important; color: var(--ink-soft) !important; }
+.follow-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
+.follow-item { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 20px; box-shadow: var(--shadow); scroll-margin-top: 140px; }
+.follow-item:target { border-color: var(--pine-strong); box-shadow: 0 0 0 3px #F2B24D; }
+.follow-item h3 { font-family: 'Public Sans', system-ui, sans-serif; font-size: 20px; margin: 0 0 4px; }
+.follow-item p { font-size: 16px; color: var(--ink-soft); margin: 0 0 12px; }
+.follow-box { display: flex; gap: 8px; flex-wrap: wrap; margin: 0 0 10px; }
+.follow-box input { font: inherit; font-size: 16px; flex: 1 1 260px; min-width: 0; min-height: 48px; padding: 10px 12px; border: 2px solid var(--line); border-radius: 10px; background: #fff; color: var(--ink); }
+.follow-box input:focus-visible, .follow-box button:focus-visible { outline: 3px solid var(--focus); outline-offset: 1px; }
+.follow-box button { font: inherit; font-size: 16px; font-weight: 700; min-height: 48px; padding: 10px 18px; border-radius: 10px; border: 2px solid var(--pine-strong); background: var(--pine-strong); color: #FBFAF4; cursor: pointer; }
+.follow-open { font-size: 15px; }
+.follow-end { padding-bottom: 60px; }
+"""
+
+FOLLOW_COPY_JS = """
+(function () {
+  var boxes = document.querySelectorAll('.follow-box');
+  for (var i = 0; i < boxes.length; i++) {
+    (function (box) {
+      var input = box.querySelector('input');
+      var btn = box.querySelector('button');
+      input.addEventListener('focus', function () { input.select(); });
+      if (!btn || !navigator.clipboard) { return; }
+      btn.hidden = false;
+      btn.addEventListener('click', function () {
+        navigator.clipboard.writeText(input.value).then(function () {
+          btn.textContent = 'Copied';
+        }, function () {
+          input.focus();
+          btn.textContent = 'Select and copy';
+        });
+        setTimeout(function () { btn.textContent = 'Copy'; }, 2500);
+      });
+    })(boxes[i]);
+  }
+})();
+"""
+
+
+def follow_page(categories):
+    entries = [('all', 'The whole site', 'Every new article, from all seven topics.')]
+    entries += [(c['slug'], c['name'], c['blurb']) for c in categories]
+    items = '\n'.join(
+        f'        <li class="follow-item" id="follow-{key}">\n'
+        f'          <h3>{name}</h3>\n'
+        f'          <p>{blurb}</p>\n'
+        f'          <div class="follow-box">\n'
+        f'            <input type="text" readonly value="{ORIGIN}{feed_path(key)}" aria-label="Feed address for {name}">\n'
+        f'            <button type="button" hidden>Copy</button>\n'
+        f'          </div>\n'
+        f'          <a class="follow-open" href="{feed_path(key)}">Open the {"whole-site" if key == "all" else name} feed</a>\n'
+        f'        </li>'
+        for key, name, blurb in entries)
+    apps = '\n'.join(
+        f'        <li><a href="{url}" rel="noopener">{name}</a>: {note}</li>'
+        for name, url, note in FEED_READERS)
+    return f"""<title>Follow New Articles by Feed &mdash; The Second Half Guide</title>
+<style>{FOLLOW_PAGE_CSS}</style>
+
+<header class="topbar"></header>
+
+<main>
+  <div class="wrap">
+    <div class="follow-hero">
+      <h1>Follow new articles</h1>
+      <p class="dek">Follow the whole site, or only the topics you care about, and each new article
+      shows up in a free reader app on your phone or computer as soon as it is published. There is
+      nothing to sign up for with us, and no email address is needed.</p>
+    </div>
+
+    <section class="follow-sec">
+      <h2>How following works</h2>
+      <p>Each topic on this site has a feed: a public list of its newest articles, in a standard
+      format called RSS. There is one for the whole site as well. A feed reader app checks the feeds
+      you follow and shows each new article when it goes up, a little like an inbox that only holds
+      the sites you chose. Some reader apps can also send a phone notification for new articles; look
+      for a notification setting on the feed.</p>
+      <p>We keep no list of who follows. To stop, remove the feed in your app.</p>
+    </section>
+
+    <section class="follow-sec">
+      <h2>Pick what to follow</h2>
+      <ul class="follow-list">
+{items}
+      </ul>
+      <p class="follow-note">Opening a feed in a web browser shows a page of code. That is normal: the
+      feed is written for a reader app, which turns it into a list of articles.</p>
+    </section>
+
+    <section class="follow-sec">
+      <h2>On a phone</h2>
+      <ol>
+        <li>Install a free feed reader app. Two are listed below.</li>
+        <li>Come back to this page and tap <b>Copy</b> next to the whole site or a topic.</li>
+        <li>In the app, tap its button for adding a feed, often a <b>+</b> or <b>Add</b>. Paste the address and save.</li>
+        <li>New articles now appear in the app as they are published. For a notification as well, turn it on in the app&rsquo;s settings for that feed.</li>
+      </ol>
+    </section>
+
+    <section class="follow-sec">
+      <h2>On a computer</h2>
+      <ol>
+        <li>Open a feed reader in your web browser, such as Feedly, or install one.</li>
+        <li>Copy an address from this page.</li>
+        <li>In the reader, choose to add or follow a feed, paste the address and save.</li>
+      </ol>
+      <p>Many readers can also find the feeds on their own: paste <b>thesecondhalfguide.com</b>, or a
+      topic page&rsquo;s address such as <b>thesecondhalfguide.com/medicare</b>.</p>
+    </section>
+
+    <section class="follow-sec">
+      <h2>Free feed readers</h2>
+      <ul class="follow-apps">
+{apps}
+      </ul>
+      <p class="follow-note">Checked 28 December 2026. These apps are made by other companies, which
+      have their own privacy policies. Any app that reads RSS feeds will work.</p>
+    </section>
+
+    <section class="follow-sec follow-end">
+      <h2>Prefer email?</h2>
+      <p><a href="/#letters">Wednesday Letters</a> is one email on Wednesday mornings with the few
+      things that changed that week. It is free, and you can unsubscribe in one click.</p>
+    </section>
+  </div>
+</main>
+
+<script>{FOLLOW_COPY_JS}</script>
+
+<footer></footer>
+"""
+
+
+def _xml(text):
+    """Plain text for XML: resolve the site's HTML entities, then escape."""
+    t = html_mod.unescape(re.sub(r'<[^>]+>', '', text or ''))
+    return html_mod.escape(re.sub(r'\s+', ' ', t).strip(), quote=True)
+
+
+def _rfc822(day):
+    import datetime
+    d = datetime.date.fromisoformat(day)
+    return datetime.datetime(d.year, d.month, d.day, 12, 0).strftime(
+        '%a, %d %b %Y 12:00:00 +0000')
+
+
+def write_feeds(categories, rendered, meta, published, breadcrumbs):
+    def pub_date(path):
+        body = rendered[path][3]
+        modified = checked_date(body, published.get(path))
+        first = published.get(path)
+        if first and modified:
+            return min(first, modified)
+        return first or modified or ''
+
+    articles = sorted(p for p in rendered if layout_class(p) == 'article')
+    dates = {p: pub_date(p) for p in articles}
+
+    def channel(key, cat, paths):
+        paths = [p for p in dict.fromkeys(paths) if p in dates]
+        paths.sort(key=lambda p: (dates[p], html_mod.unescape(meta[p][0])), reverse=True)
+        built = max([dates[p] for p in paths if dates[p]] + [FEED_UPDATED])
+        link = f'{ORIGIN}/{cat["slug"]}' if cat else f'{ORIGIN}/'
+        desc = (f'New articles from The Second Half Guide on {html_mod.unescape(cat["name"])}, newest first.'
+                if cat else 'Every new article from The Second Half Guide, newest first. '
+                            'Plain facts for people roughly 55 to 70, checked and dated.')
+        items = []
+        for p in paths:
+            url = ORIGIN + p
+            item = [f'<item>', f'<title>{_xml(meta[p][0])}</title>', f'<link>{url}</link>',
+                    f'<guid isPermaLink="true">{url}</guid>']
+            if dates[p]:
+                item.append(f'<pubDate>{_rfc822(dates[p])}</pubDate>')
+            item.append(f'<description>{_xml(meta[p][1])}</description>')
+            if p in breadcrumbs:
+                item.append(f'<category>{_xml(breadcrumbs[p][0])}</category>')
+            item.append('</item>')
+            items.append('\n'.join(item))
+        return ('<?xml version="1.0" encoding="UTF-8"?>\n'
+                '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">\n<channel>\n'
+                f'<title>{_xml(feed_title(cat))}</title>\n'
+                f'<link>{link}</link>\n'
+                f'<description>{_xml(desc)}</description>\n'
+                '<language>en-us</language>\n'
+                f'<lastBuildDate>{_rfc822(built)}</lastBuildDate>\n'
+                f'<atom:link href="{ORIGIN}{feed_path(key)}" rel="self" type="application/rss+xml"/>\n'
+                + '\n'.join(items) + '\n</channel>\n</rss>\n')
+
+    os.makedirs(f'{SITE}/feeds', exist_ok=True)
+    open(f'{SITE}/feeds/all.xml', 'w').write(channel('all', None, articles))
+    for cat in categories:
+        paths = [h for h, _ in cat['articles']]
+        open(f'{SITE}/feeds/{cat["slug"]}.xml', 'w').write(channel(cat['slug'], cat, paths))
+
+
 NEW_FONT_FACES = """
 @font-face{font-family:'Atkinson Hyperlegible';font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/atkinson-400.woff2) format('woff2')}
 @font-face{font-family:'Atkinson Hyperlegible';font-style:normal;font-weight:700;font-display:swap;src:url(/fonts/atkinson-700.woff2) format('woff2')}
@@ -1305,6 +1554,7 @@ def main():
         for href, _ in cat['articles']:
             breadcrumbs.setdefault(href, (cat['name'], cat['slug']))
     pages['/search'] = search_page()
+    pages['/follow'] = follow_page(categories)
 
     css_blocks, seen = [], set()
     global_rules, seen_scoped = [], set()
@@ -1568,6 +1818,20 @@ def main():
             og_img = f'{ORIGIN}/og.png'
             og_alt = 'The Second Half Guide \u2014 what nobody tells you about the 10 years surrounding retirement.'
 
+        # Feed autodiscovery: every page offers the whole-site feed; a topic
+        # page and its articles also offer that topic's feed; the homepage and
+        # the Follow page list all of them.
+        if path in ('/', '/follow'):
+            feed_links = feed_link_tag('all', FEED_ALL_NAME) + ''.join(
+                feed_link_tag(c['slug'], feed_title(c)) for c in categories)
+        else:
+            feed_links = feed_link_tag('all', FEED_ALL_NAME)
+            own = path.lstrip('/') if path.lstrip('/') in CATEGORY_SLUGS else (
+                breadcrumbs[path][1] if path in breadcrumbs else None)
+            if own:
+                cat_ = next(c for c in categories if c['slug'] == own)
+                feed_links = feed_link_tag(own, feed_title(cat_)) + feed_links
+
         head = f"""<!doctype html>
 <html lang="en">
 <head>
@@ -1594,7 +1858,7 @@ def main():
 <link rel="preload" href="/fonts/atkinson-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/{css_name}">
 <script type="application/ld+json">{ld}</script>
-{breadcrumb_script}</head>
+{breadcrumb_script}{feed_links}</head>
 <body class=\"{layout_class(path)}\">
 """
         analytics = (('<script defer src="/_vercel/insights/script.js"></script>\n'
@@ -1622,6 +1886,8 @@ def main():
                 'browsing the site cannot find them:\n  '
                 + '\n  '.join(orphans)
                 + '\nAdd each to a category in second-half-guide.template.html.')
+
+    write_feeds(categories, rendered, meta, published, breadcrumbs)
 
     # sitemap
     lastmod = {p: checked_date(rendered[p][3], published.get(p)) for p in rendered}
@@ -1786,6 +2052,8 @@ def main():
             # The unhashed legacy copy: short cache, since its contents change.
             {"source": "/styles.css", "headers": [
                 {"key": "Cache-Control", "value": "public, max-age=300"}]},
+            {"source": "/feeds/(.*)", "headers": [
+                {"key": "Content-Type", "value": "application/rss+xml; charset=utf-8"}]},
         ],
     }
     open(f'{SITE}/vercel.json', 'w').write(json.dumps(vercel, indent=2) + '\n')

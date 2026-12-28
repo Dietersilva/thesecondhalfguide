@@ -22,7 +22,7 @@ STATIC_TOOLS = (
 # hand-maintained, not built, so the sync must never treat them as stale.
 KEEP = {'.git', '.github', '.gitignore', '.vercelignore', 'README.md', 'CLAUDE.md', '_src', 'promotion',
         'secondsocial', 'api', 'middleware.js'}
-TOPIC_SHELL_PAGES = ('medicare.html','money.html','paperwork.html','fraud.html','aging.html','travel.html','family.html','search.html')
+TOPIC_SHELL_PAGES = ('medicare.html','money.html','paperwork.html','fraud.html','aging.html','travel.html','family.html','search.html','follow.html')
 
 RETIREMENT_ARTICLE_CTAS = {
     'social-security-62.html': ('Run your own 62 vs. 65 vs. 67 numbers', 'Compare the monthly benefit, break-even age, retirement savings and spending gap using your own assumptions.'),
